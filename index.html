@@ -8,6 +8,15 @@
 <title>Fiestas 2026 | Parada Canga</title>
 <link rel="preload" href="assets/barlow-regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="styles.css?v=cordero-23">
 <style>@media(min-width:851px){#canastas .basket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style>
+.dated-offers[hidden],#ofertas-semanales-reserva[hidden]{display:none}
+.dated-offers{margin:1rem 0;padding:clamp(.85rem,3vw,1.4rem);background:#fff9ec;color:#182343;border-radius:1rem;border:1px solid #e5c68b}
+.dated-offers h3,.dated-offers p{margin:0 0 .4rem}
+.dated-offers ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;padding:0;margin:.8rem 0 0;list-style:none}
+.dated-offers li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem;background:white;border-radius:.65rem}
+.dated-offers small{display:block;margin-top:.2rem}
+.dated-offer-price{white-space:nowrap;color:#90272c}
+</style>
 </head>
 <body id="inicio">
 <header class="header">
@@ -71,9 +80,9 @@
       </article>
       <article class="product-card">
         <div class="product-photo"><img src="assets/productos/pan-dulce-matero.webp" alt="Pan dulce matero Canga Panificados" width="361" height="732" loading="lazy" decoding="async"></div>
-        <div class="product-info"><p class="product-brand">CANGA PANIFICADOS</p><h3>Pan dulce matero</h3><p class="product-presentation">Por unidad</p></div>
-        <div class="product-price" aria-label="Precio de ejemplo: 3490 pesos por unidad"><span class="currency">$</span><span class="amount">3.490</span><span class="cents">00</span></div>
-        <p class="product-unit">Por unidad · precio de ejemplo</p>
+        <div class="product-info"><p class="product-brand">CANGA PANIFICADOS</p><h3>Pan dulce matero</h3><p class="product-presentation">400 g</p></div>
+        <div class="product-price" aria-label="2490 pesos por unidad"><span class="currency">$</span><span class="amount">2.490</span><span class="cents">00</span></div>
+        <p class="product-unit">Por unidad</p>
       </article>
       <article class="product-card">
         <div class="product-photo"><img src="assets/productos/pan-de-miga.webp" alt="Pan de miga Canga Panificados" width="370" height="554" loading="lazy" decoding="async"></div>
@@ -82,12 +91,21 @@
         <p class="product-unit">Por unidad · precio de ejemplo</p>
       </article>
     </div>
-    <p class="catalog-note">Los valores de esta vista son ilustrativos y se actualizarán con los precios confirmados.</p>
+    <p class="catalog-note">Los valores indicados como ejemplos se actualizarán con los precios confirmados.</p>
   </section>
   <section class="panel department" id="rotiseria" aria-labelledby="rotiseria-title">
     <div class="section-heading">
       <div><h2 id="rotiseria-title">Rotisería</h2></div>
       <p>Platos para compartir en Navidad y Año Nuevo.</p>
+    </div>
+    <div class="dated-offers" id="ofertas-rotiseria-04-dic" data-offer-start="2026-12-04T00:00:00-03:00" data-offer-end="2026-12-07T00:00:00-03:00" hidden>
+      <h3>Promociones de rotisería</h3>
+      <p>Del 4 al 6 de diciembre inclusive</p>
+      <ul>
+        <li><span><strong>Pollo al spiedo</strong><small>Con 200 g de papas fritas</small></span><strong class="dated-offer-price">$18.000</strong></li>
+        <li><span><strong>Docena de empanadas</strong><small>4 de carne, 4 de pollo y 4 de jamón y queso</small></span><strong class="dated-offer-price">$11.500</strong></li>
+        <li><span><strong>2 pizzas de muzzarella</strong><small>Precio por las dos pizzas</small></span><strong class="dated-offer-price">$9.900</strong></li>
+      </ul>
     </div>
     <div class="christmas-menu">
       <div class="christmas-menu-heading"><div><p class="menu-kicker">ROTISERÍA PARADA CANGA</p><h3>Menú navideño</h3></div><span class="menu-season">Para compartir en familia</span></div>
@@ -141,7 +159,16 @@
       <div><h2 id="supermercado-title">Ofertas</h2></div>
       <p>Ofertas generales para preparar las Fiestas.</p>
     </div>
-    <div class="placeholder"><span>Ofertas de Fiestas</span><p>Acá vas a encontrar los productos, precios y vigencias confirmados.</p></div>
+    <div class="dated-offers" id="ofertas-semanales-05-dic" data-offer-start="2026-12-05T00:00:00-03:00" data-offer-end="2026-12-12T00:00:00-03:00" hidden>
+      <h3>Ofertas destacadas</h3>
+      <p>Del 5 al 11 de diciembre inclusive</p>
+      <ul>
+        <li><span><strong>Aceite de girasol Legítimo</strong><small>1,5 L</small></span><strong class="dated-offer-price">$5.299</strong></li>
+        <li><span><strong>Leche Tregar larga vida</strong><small>1 L</small></span><strong class="dated-offer-price">$1.750</strong></li>
+        <li><span><strong>Yerba Rosamonte Plus tradicional</strong><small>500 g</small></span><strong class="dated-offer-price">$1.990</strong></li>
+      </ul>
+    </div>
+    <div class="placeholder" id="ofertas-semanales-reserva"><span>Ofertas de Fiestas</span><p>Acá vas a encontrar los productos, precios y vigencias confirmados.</p></div>
   </section>
   <section class="panel baskets" id="canastas" aria-labelledby="canastas-title">
     <div class="section-heading"><div><h2 id="canastas-title">Canastas navideñas</h2></div><p>Dos propuestas para regalar y celebrar estas Fiestas.</p></div>
@@ -213,5 +240,27 @@
   <div class="footer-inner"><div><strong>PARADA CANGA</strong><p>Supermercados · Corrientes, Argentina</p><p>Fiestas 2026</p></div><div class="social"><span>Redes sociales</span><p>Enlaces oficiales próximamente.</p></div><a href="#inicio">Volver al inicio</a></div>
 </footer>
 <script src="app.js?v=fichas-menu-20"></script>
+<script>
+(() => {
+  const windows = [...document.querySelectorAll('[data-offer-start][data-offer-end]')];
+  const fallback = document.getElementById('ofertas-semanales-reserva');
+  let timer;
+  const refresh = () => {
+    clearTimeout(timer);
+    const now = Date.now();
+    let next = Infinity;
+    for (const block of windows) {
+      const start = Date.parse(block.dataset.offerStart);
+      const end = Date.parse(block.dataset.offerEnd);
+      block.hidden = !(now >= start && now < end);
+      for (const boundary of [start, end]) if (boundary > now) next = Math.min(next, boundary);
+    }
+    fallback.hidden = !document.getElementById('ofertas-semanales-05-dic').hidden;
+    if (Number.isFinite(next)) timer = setTimeout(refresh, Math.min(next - now + 100, 2147483647));
+  };
+  refresh();
+  document.addEventListener('visibilitychange', refresh);
+})();
+</script>
 </body>
 </html>
