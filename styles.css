@@ -342,3 +342,6 @@ body.detail-open{overflow:hidden}
 .panel:has(>.fiestas-heading){--fiestas-inner-radius:28px}
 .fiestas-heading{border-radius:var(--fiestas-inner-radius) var(--fiestas-inner-radius) 0 0}
 @media(max-width:850px){.panel:has(>.fiestas-heading){--fiestas-inner-radius:24px}}
+
+/* Reduce the gap above the title without moving the background. */
+.panel .fiestas-heading h2{transform:translateY(clamp(-18.6px,-1.44vw,-8.4px))}
