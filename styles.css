@@ -15,7 +15,7 @@ nav{display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:
 .campaign{font-size:clamp(24px,3.1vw,38px);font-weight:700;margin:2px 0 8px;text-shadow:0 2px 5px #41000066;line-height:1.2}
 .banner-description{font-size:18px;margin:12px 0 24px}
 .button{display:inline-block;padding:13px 25px;border-radius:14px;font-size:17px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 4px 0 #58060038}.button-gold{background:linear-gradient(#fff14d,#ffda00);color:#8c0c05}.button-blue{background:linear-gradient(#235188,#142367);color:white}.button:hover{filter:brightness(1.06)}
-.panel{position:relative;background:linear-gradient(175deg,#fff2cb 0,#fffefa 35%,#fff 100%);border:2px solid #e6ad1e;border-radius:30px;margin:0 0 32px;padding:40px 42px;box-shadow:0 0 0 5px #660900,0 0 0 7px #e6b320,0 13px 26px #31000040}
+.panel{position:relative;background:linear-gradient(175deg,#fff2cb 0,#fffefa 35%,#fff 100%);border:2px solid #660900;border-radius:30px;margin:0 0 32px;padding:40px 42px;box-shadow:0 0 0 5px #660900,0 0 0 7px #e6b320,0 13px 26px #31000040}
 h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700;color:#a71b0d;text-transform:uppercase}
 .eyebrow{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:1.7px;line-height:1.5;color:#856523}
 .financing{display:grid;grid-template-columns:195px 1fr;gap:34px;align-items:center;border-top:5px solid #f5cf2b}
