@@ -328,7 +328,7 @@ body.detail-open{overflow:hidden}
 .panel:has(>.fiestas-heading){--fiestas-pad-x:42px;--fiestas-pad-y:40px}
 .fiestas-heading{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;margin:calc(-1 * var(--fiestas-pad-y)) calc(-1 * var(--fiestas-pad-x)) 0;min-height:clamp(110px,14vw,192px);padding:clamp(28px,4.8vw,62px) 16px clamp(29px,5vw,70px);border-radius:27px 27px 0 0;overflow:hidden}
 .fiestas-heading::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fiestas-art) center top/cover no-repeat;mask-image:linear-gradient(to bottom,#000 18%,transparent 100%)}
-.fiestas-rojo{--fiestas-art:url('assets/titulos/rojo-rectangular.png');--fiestas-ink:#ffda68;--fiestas-shadow:0 2px 0 #661a20,0 2px 7px #4b070de0}
+.fiestas-rojo{--fiestas-art:url('assets/titulos/rojo-rectangular.png');--fiestas-ink:#ffe600;--fiestas-shadow:0 2px 0 #661a20,0 2px 7px #4b070de0}
 .fiestas-amarillo{--fiestas-art:url('assets/titulos/amarillo-rectangular.png');--fiestas-ink:#80203a;--fiestas-shadow:none}
 .panel .fiestas-heading h2{margin:0;padding:0;border:0;color:var(--fiestas-ink);font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800;font-size:clamp(47.6px,9.24vw,100.8px);line-height:1.04;letter-spacing:calc(.032142857em - 2px);text-transform:uppercase;text-shadow:var(--fiestas-shadow)}
 .panel .fiestas-rojo h2{-webkit-text-stroke:clamp(.45px,.09vw,1px) #671a22;paint-order:stroke fill}
@@ -344,7 +344,7 @@ body.detail-open{overflow:hidden}
 @media(max-width:850px){.panel:has(>.fiestas-heading){--fiestas-inner-radius:24px}}
 
 /* Reduce the gap above the title without moving the background. */
-.panel .fiestas-heading h2{transform:translateY(clamp(-18.6px,-1.44vw,-8.4px))}
+.panel .fiestas-heading h2{transform:translateY(clamp(-24.8px,-1.92vw,-11.2px))}
 
 /* Enlarged posters: independent Canastas and Tarjetas galleries. */
 body.poster-open{overflow:hidden}
