@@ -210,3 +210,97 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
  mobile.addEventListener('change', () => { visible = 10; render(); });
  render();
 })();
+
+
+(() => {
+  const grids = Array.from(document.querySelectorAll('.basket-flyers, .payment-flyers'));
+  if (!grids.length || typeof HTMLDialogElement === 'undefined' ||
+      typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'poster-dialog';
+  dialog.setAttribute('aria-labelledby', 'poster-dialog-title');
+  dialog.innerHTML = `<div class="poster-viewer">
+    <header class="poster-toolbar"><h2 id="poster-dialog-title"></h2>
+      <button type="button" class="poster-close" aria-label="Cerrar galería">×</button>
+    </header>
+    <div class="poster-stage"><img class="poster-expanded" alt="" draggable="false"></div>
+    <div class="poster-controls">
+      <button type="button" class="poster-prev" aria-label="Imagen anterior">‹</button>
+      <span class="poster-count" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" class="poster-next" aria-label="Imagen siguiente">›</button>
+    </div>
+  </div>`;
+  document.body.append(dialog);
+  const get = cls => dialog.querySelector('.poster-' + cls);
+  const stage = get('stage'), expanded = get('expanded'), close = get('close');
+  const count = get('count');
+  let slides = [], current = 0, opener = null, touch = null;
+
+  function show(offset = 0) {
+    if (!slides.length) return;
+    current = (current + offset + slides.length) % slides.length;
+    const link = slides[current], thumb = link.querySelector('img');
+    expanded.alt = thumb.alt;
+    expanded.src = link.href;
+    count.innerHTML = '';
+    count.append(document.createTextNode((current + 1) + ' de ' + slides.length));
+    const description = document.createElement('span');
+    description.className = 'poster-sr';
+    description.textContent = '. ' + thumb.alt;
+    count.append(description);
+  }
+
+  for (const grid of grids) {
+    const links = Array.from(grid.children).filter(a => a.matches('a[href]') && a.querySelector('img'));
+    if (links.length < 2) continue;
+    const sectionTitle = grid.closest('section').querySelector('h2');
+    links.forEach((link, index) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        slides = links; current = index; opener = link; touch = null;
+        dialog.querySelector('h2').textContent = sectionTitle.textContent;
+        show();
+        dialog.showModal();
+        document.body.classList.add('poster-open');
+        close.focus({preventScroll: true});
+      });
+    });
+  }
+  get('prev').addEventListener('click', () => show(-1));
+  get('next').addEventListener('click', () => show(1));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('poster-open');
+    expanded.removeAttribute('src');
+    touch = null;
+    if (opener) opener.focus({preventScroll: true});
+    opener = null;
+  });
+  stage.addEventListener('touchstart', event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  stage.addEventListener('touchmove', event => {
+    if (event.touches.length !== 1) touch = null;
+  }, {passive: true});
+  stage.addEventListener('touchcancel', () => { touch = null; }, {passive: true});
+  stage.addEventListener('touchend', event => {
+    const start = touch; touch = null;
+    if (!start || event.touches.length) return;
+    const end = Array.from(event.changedTouches).find(t => t.identifier === start.identifier);
+    if (!end) return;
+    const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.3) show(dx < 0 ? 1 : -1);
+  }, {passive: true});
+})();
