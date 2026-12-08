@@ -56,7 +56,7 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 .christmas-menu{border:1px solid #d8b553;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#fff6dd,#fffdf7 60%,#fff8df)}
 .christmas-menu-heading{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:26px 29px;border-bottom:1px solid #d6b76a77;background:linear-gradient(100deg,#f9ecc0,#fff9e8)}
 .menu-kicker{margin:0 0 5px;font-size:11px;letter-spacing:1.5px;font-weight:700;color:#8a6c28}
-.christmas-menu h3{margin:0;font-size:35px;line-height:1.1;font-weight:700;color:#08603a;text-transform:uppercase}
+.christmas-menu h3{margin:0;font-size:35px;line-height:1.1;font-weight:700;color:#80203a;text-transform:uppercase}
 .menu-season{font-size:15px;color:#7e5a38;text-align:right}
 .christmas-menu-columns{display:grid;grid-template-columns:1fr 1fr;padding:13px 29px 22px;gap:40px}
 .christmas-menu-list{list-style:none;padding:0;margin:0;min-width:0}
