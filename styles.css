@@ -330,12 +330,12 @@ body.detail-open{overflow:hidden}
 .fiestas-heading::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fiestas-art) center top/cover no-repeat;mask-image:linear-gradient(to bottom,#000 18%,transparent 100%)}
 .fiestas-rojo{--fiestas-art:url('assets/titulos/rojo-rectangular.png');--fiestas-ink:#ffda68;--fiestas-shadow:0 2px 0 #661a20,0 2px 7px #4b070de0}
 .fiestas-amarillo{--fiestas-art:url('assets/titulos/amarillo-rectangular.png');--fiestas-ink:#80203a;--fiestas-shadow:none}
-.panel .fiestas-heading h2{margin:0;padding:0;border:0;color:var(--fiestas-ink);font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800;font-size:clamp(28px,5.5vw,58px);line-height:1.04;letter-spacing:.045em;text-transform:uppercase;text-shadow:var(--fiestas-shadow)}
+.panel .fiestas-heading h2{margin:0;padding:0;border:0;color:var(--fiestas-ink);font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800;font-size:clamp(47.6px,9.24vw,100.8px);line-height:1.04;letter-spacing:calc(.032142857em - 2px);text-transform:uppercase;text-shadow:var(--fiestas-shadow)}
 .panel .fiestas-rojo h2{-webkit-text-stroke:clamp(.45px,.09vw,1px) #671a22;paint-order:stroke fill}
 .panel .fiestas-heading h2::before,.panel .fiestas-heading h2::after{content:none}
 .branches:has(>.fiestas-heading){display:block}
 @media(max-width:850px){.panel:has(>.fiestas-heading){--fiestas-pad-x:24px;--fiestas-pad-y:28px}.fiestas-heading{border-radius:23px 23px 0 0}}
-@media(max-width:520px){.fiestas-heading{padding-inline:8px;min-height:106px}.panel .fiestas-heading h2{font-size:clamp(23px,6vw,31px)}}
+@media(max-width:520px){.fiestas-heading{padding-inline:8px;min-height:106px}.panel .fiestas-heading h2{font-size:clamp(35px,10.78vw,54.6px)}}
 
 
 /* The artwork follows the inside of the panel's 2px border. */
