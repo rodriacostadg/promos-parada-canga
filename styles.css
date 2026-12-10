@@ -1,6 +1,6 @@
 @font-face{font-family:Barlow;src:url("assets/barlow-regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url("assets/barlow.ttf") format("truetype");font-weight:700 900;font-display:swap}
-:root{--blue:#153780;--red:#a7100c;--gold:#ffe600;--ink:#72120d}
+:root{--blue:#153780;--red:#a7100c;--gold:#ffe600;--ink:#9d110c}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;color:var(--ink);font-family:Barlow,Arial,sans-serif;font-size:18px;line-height:1.55;background:#8c0905;background-image:radial-gradient(circle at 12% 18%,#ef241c90 0 4px,transparent 5px),radial-gradient(circle at 80% 40%,#ff2a2180 0 3px,transparent 4px),radial-gradient(circle at 45% 80%,#c2181260 0 7px,transparent 8px),url("assets/fondo-navidad.svg"),linear-gradient(180deg,#ac0c06,#760602 60%,#380400);background-size:175px 190px,130px 160px,260px 230px,540px 675px,100% 100%;background-repeat:repeat,repeat,repeat,repeat,no-repeat}
 a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #ffe600;outline-offset:5px}a{touch-action:manipulation}
@@ -14,17 +14,17 @@ nav{display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:
 .offer-title{display:block;width:min(790px,100%);height:auto;margin:0 auto;filter:drop-shadow(0 12px 13px #31000044)}
 .campaign{font-size:clamp(24px,3.1vw,38px);font-weight:700;margin:2px 0 8px;text-shadow:0 2px 5px #41000066;line-height:1.2}
 .banner-description{font-size:18px;margin:12px 0 24px}
-.button{display:inline-block;padding:13px 25px;border-radius:14px;font-size:17px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 4px 0 #58060038}.button-gold{background:linear-gradient(#fff14d,#ffda00);color:#8c0c05}.button-blue{background:linear-gradient(#235188,#142367);color:white}.button:hover{filter:brightness(1.06)}
+.button{display:inline-block;padding:13px 25px;border-radius:14px;font-size:17px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 4px 0 #58060038}.button-gold{background:linear-gradient(#fff14d,#ffda00);color:#9d110c}.button-blue{background:linear-gradient(#235188,#142367);color:white}.button:hover{filter:brightness(1.06)}
 .panel{position:relative;background:linear-gradient(175deg,#fff2cb 0,#fffefa 35%,#fff 100%);border:2px solid #660900;border-radius:30px;margin:0 0 32px;padding:40px 42px;box-shadow:0 0 0 5px #660900,0 0 0 7px #ffe600,0 13px 26px #31000040}
-h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700;color:#a71b0d;text-transform:uppercase}
+h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700;color:#9d110c;text-transform:uppercase}
 .eyebrow{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:1.7px;line-height:1.5;color:#856523}
 .financing{display:grid;grid-template-columns:195px 1fr;gap:34px;align-items:center;border-top:5px solid #f5cf2b}
 .financing-brand{padding-right:20px;border-right:1px solid #cc9d3a66}.financing-brand h2{font-family:Barlow,Arial,sans-serif;font-size:33px;letter-spacing:-1px;color:#ee6424;white-space:nowrap;text-transform:none}.financing-brand h2 span{color:#613bb1}.naranja-image{width:160px;max-width:100%;height:auto;display:block}.financing-brand:has(.naranja-image:not([hidden])) h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .tag{display:inline-block;margin:0 0 10px;padding:5px 11px;background:#fff3ca;color:#7c4d06;border:1px solid #e8c163;border-radius:9px;font-size:12px;letter-spacing:.6px;font-weight:700}
-.financing h3{font-size:25px;line-height:1.25;margin:0 0 11px;color:#8c160d}.financing p:not(.tag){margin:0 0 10px;color:#5c443b}.note{font-size:13px;line-height:1.6;color:#766258}
+.financing h3{font-size:25px;line-height:1.25;margin:0 0 11px;color:#9d110c}.financing p:not(.tag){margin:0 0 10px;color:#5c443b}.note{font-size:13px;line-height:1.6;color:#766258}
 .section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:27px}.section-heading>div{position:relative;padding-left:0}
 .section-heading>p{font-weight:700;max-width:360px;font-size:18px;line-height:1.5;margin:0;color:#665148}
-.placeholder{border:1px solid #dcae48;background:linear-gradient(160deg,#fff8d6,#fff 65%);border-radius:18px;min-height:132px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px}.placeholder span{font-size:22px;font-weight:700;color:#9b2115}.placeholder p{font-size:16px;color:#776057;margin:7px 0 0}
+.placeholder{border:1px solid #dcae48;background:linear-gradient(160deg,#fff8d6,#fff 65%);border-radius:18px;min-height:132px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px}.placeholder span{font-size:22px;font-weight:700;color:#9d110c}.placeholder p{font-size:16px;color:#776057;margin:7px 0 0}
 .branches{display:flex;justify-content:space-between;align-items:center;gap:35px}.branches>div>p:not(.eyebrow){color:#6b5044;margin:13px 0 0}.branch-access{max-width:360px}.branch-access .note{margin:14px 0 0}
 .festive-footer-art{height:210px;max-width:1160px;margin:8px auto 0;background:url("assets/pie-fiestas.webp") center bottom/cover no-repeat;border-radius:26px 26px 0 0}
 .footer{background:#420500;border-top:2px solid #e6b320;color:#fff}.footer-inner{max-width:1160px;margin:auto;padding:33px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:35px;font-size:15px}.footer strong{font-size:22px;letter-spacing:.5px}.footer p{color:#ead6bd;margin:5px 0 0;font-size:14px}.social>span{font-weight:700}.footer a{text-decoration:underline;text-underline-offset:4px}
@@ -40,7 +40,7 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 .product-photo img{display:block;max-width:100%;width:auto;max-height:100%;height:auto;object-fit:contain}
 .product-info{flex:1}
 .product-brand{font-size:11px;letter-spacing:1.3px;font-weight:700;color:#997329;margin:5px 0 8px}
-.product-card h3{font-size:25px;line-height:1.1;color:#99190d;font-weight:700;margin:0 0 9px;min-height:55px}
+.product-card h3{font-size:25px;line-height:1.1;color:#9d110c;font-weight:700;margin:0 0 9px;min-height:55px}
 .product-presentation{font-size:16px;color:#725b4f;margin:0 0 22px}
 .product-price{display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;border-radius:15px;background:linear-gradient(150deg,#b4210f,#850b03);color:#fff000;padding:12px 7px;line-height:1;font-weight:700}
 .product-price .currency{font-size:30px;align-self:center;margin-right:2px}
@@ -56,17 +56,17 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 .christmas-menu{border:1px solid #d8b553;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#fff6dd,#fffdf7 60%,#fff8df)}
 .christmas-menu-heading{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:26px 29px;border-bottom:1px solid #d6b76a77;background:linear-gradient(100deg,#f9ecc0,#fff9e8)}
 .menu-kicker{margin:0 0 5px;font-size:11px;letter-spacing:1.5px;font-weight:700;color:#8a6c28}
-.christmas-menu h3{margin:0;font-size:35px;line-height:1.1;font-weight:700;color:#80203a;text-transform:uppercase}
+.christmas-menu h3{margin:0;font-size:35px;line-height:1.1;font-weight:700;color:#9d110c;text-transform:uppercase}
 .menu-season{font-size:15px;color:#7e5a38;text-align:right}
 .christmas-menu-columns{display:grid;grid-template-columns:1fr 1fr;padding:13px 29px 22px;gap:40px}
 .christmas-menu-list{list-style:none;padding:0;margin:0;min-width:0}
-.christmas-menu-list li{position:relative;padding:12px 0 12px 23px;border-bottom:1px solid #deceab99;color:#942113;font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.christmas-menu-list li{position:relative;padding:12px 0 12px 23px;border-bottom:1px solid #deceab99;color:#9d110c;font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .christmas-menu-list li:before{content:"";position:absolute;left:2px;top:19px;width:7px;height:7px;border-right:2px solid #c7a247;border-top:2px solid #c7a247;transform:rotate(45deg)}
 .christmas-menu-list li:last-child{border-bottom:0}
 .christmas-menu-orders{display:flex;align-items:center;justify-content:space-between;gap:22px;background:#8e1109;color:#fff;padding:23px 29px}
 .christmas-menu-orders strong{display:block;font-size:23px;color:#fff1a2;font-weight:700;line-height:1.2}
 .christmas-menu-orders p{margin:7px 0 0;font-size:15px;color:#f4e3c6}
-.christmas-menu-orders .button{white-space:nowrap;background:#ffe424;color:#841309;box-shadow:none}
+.christmas-menu-orders .button{white-space:nowrap;background:#ffe424;color:#9d110c;box-shadow:none}
 @media(max-width:850px){.christmas-menu-heading{padding:23px 21px;display:block}.christmas-menu h3{font-size:29px}.menu-season{display:block;text-align:left;margin-top:10px;font-size:14px}.christmas-menu-columns{padding:10px 21px 20px;gap:25px}.christmas-menu-list li{font-size:17px}.christmas-menu-orders{padding:22px;display:block}.christmas-menu-orders .button{margin-top:18px}.christmas-menu-orders strong{font-size:23px}}
 @media(max-width:560px){.christmas-menu-columns{grid-template-columns:1fr;gap:0}.christmas-menu-list:first-child li:last-child{border-bottom:1px solid #deceab99}.christmas-menu-list li{font-size:18px;padding:13px 0 13px 22px}.christmas-menu-list li:before{top:20px}.christmas-menu-orders .button{display:block;width:100%}.christmas-menu h3{font-size:28px}}
 
@@ -76,10 +76,10 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 .basket-illustration{position:relative;display:flex;align-items:center;justify-content:center;height:135px;background:linear-gradient(145deg,#fdf2cb,#fff);color:#204784;border-bottom:1px solid #ddbf7280}
 .basket-illustration svg{width:145px;height:95px}
 .basket-illustration>span{position:absolute;right:10px;top:10px;font-size:10px;letter-spacing:.7px;font-weight:700;color:#725322;border-radius:6px;background:#fff9e6;padding:3px 7px;border:1px solid #e5cc83}
-.basket-red .basket-illustration{color:#af2514;background:linear-gradient(145deg,#ffe6cb,#fff6e5)}
+.basket-red .basket-illustration{color:#9d110c;background:linear-gradient(145deg,#ffe6cb,#fff6e5)}
 .basket-gold .basket-illustration{color:#ba8d16;background:linear-gradient(145deg,#fff0a1,#fffadf)}
 .basket-content{padding:23px 18px 18px;display:flex;flex-direction:column;flex:1}
-.basket-card h3{font-size:27px;line-height:1.1;color:#962114;margin:0 0 23px;min-height:59px;font-weight:700}
+.basket-card h3{font-size:27px;line-height:1.1;color:#9d110c;margin:0 0 23px;min-height:59px;font-weight:700}
 .basket-content ul{list-style:none;margin:0 0 23px;padding:0;flex:1}
 .basket-content li{position:relative;padding:10px 0 10px 17px;font-size:15px;line-height:1.45;color:#604739;border-bottom:1px solid #eee0bd}
 .basket-content li:before{content:"";position:absolute;left:1px;top:18px;width:5px;height:5px;border-radius:50%;background:#d4a52b}
@@ -98,12 +98,12 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 
 /* Expanded catalog detail */
 .product-card,.basket-card{position:relative;padding-bottom:58px}
-.product-open{position:absolute;inset:0;width:100%;border:0;border-radius:22px;background:transparent;color:#941c0d;cursor:pointer;font:700 14px Barlow,Arial,sans-serif;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 19px}
+.product-open{position:absolute;inset:0;width:100%;border:0;border-radius:22px;background:transparent;color:#9d110c;cursor:pointer;font:700 14px Barlow,Arial,sans-serif;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 19px}
 .product-open>span{border-bottom:1px solid #bc8f39;padding-bottom:2px}
 .product-open:hover{box-shadow:inset 0 0 0 2px #cf9b20}
 .product-open:focus-visible{outline:3px solid #153780;outline-offset:4px}
 body.detail-open{overflow:hidden}
-.product-dialog{padding:0;border:1px solid #dcc7a7;border-radius:26px;width:min(960px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;color:#72120d;background:#fffdf8;box-shadow:0 24px 80px #21060066}
+.product-dialog{padding:0;border:1px solid #dcc7a7;border-radius:26px;width:min(960px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;color:#9d110c;background:#fffdf8;box-shadow:0 24px 80px #21060066}
 .product-dialog::backdrop{background:#25080099;backdrop-filter:blur(6px)}
 .detail-layout{display:grid;grid-template-columns:1fr 1fr;min-height:510px}
 .detail-visual{display:flex;align-items:center;justify-content:center;padding:40px;background:linear-gradient(145deg,#fff0cf,#fff6e7)}
@@ -111,10 +111,10 @@ body.detail-open{overflow:hidden}
 .detail-visual .basket-illustration{width:100%;height:240px;border:0;border-radius:24px}
 .detail-visual .basket-illustration svg{width:90%;height:160px}
 .detail-content{position:relative;padding:52px 32px 28px;display:flex;flex-direction:column;min-width:0}
-.detail-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid #eadbc2;border-radius:10px;background:#fff8eb;color:#72120d;font:28px/1 Arial;cursor:pointer}
+.detail-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid #eadbc2;border-radius:10px;background:#fff8eb;color:#9d110c;font:28px/1 Arial;cursor:pointer}
 .detail-content h2{font-size:32px;text-transform:none;letter-spacing:-.5px;line-height:1.15;margin:7px 0 14px}
 .detail-presentation{margin:0 0 23px;color:#80624c;font-size:17px}
-.detail-price .product-price{justify-content:flex-start;background:none;color:#b21d0e;padding:0;white-space:normal}
+.detail-price .product-price{justify-content:flex-start;background:none;color:#9d110c;padding:0;white-space:normal}
 .detail-price .product-price .amount{font-size:47px}
 .detail-price .product-price .currency{font-size:35px}
 .detail-price .product-price .cents{font-size:24px}
@@ -126,7 +126,7 @@ body.detail-open{overflow:hidden}
 .detail-status{font-size:12px;color:#866846;margin:22px 0 12px}
 .detail-navigation{display:flex;justify-content:space-between;gap:15px;margin-top:auto}
 .detail-navigation[hidden]{display:none}
-.detail-navigation button{display:flex;gap:12px;align-items:center;border:1px solid #d7ba80;border-radius:12px;background:#fffaf0;color:#7c210f;padding:12px 18px;font:700 15px Barlow,Arial,sans-serif;cursor:pointer;min-height:46px}
+.detail-navigation button{display:flex;gap:12px;align-items:center;border:1px solid #d7ba80;border-radius:12px;background:#fffaf0;color:#9d110c;padding:12px 18px;font:700 15px Barlow,Arial,sans-serif;cursor:pointer;min-height:46px}
 .detail-navigation button:hover,.detail-close:hover{background:#fff0be}
 .detail-navigation button:focus-visible,.detail-close:focus-visible{outline:3px solid #153780;outline-offset:3px}
 @media(max-width:850px){.basket-card{padding-bottom:48px}.basket-card .product-open{padding-bottom:14px}}
@@ -138,13 +138,13 @@ body.detail-open{overflow:hidden}
 .payment-day{font-size:11px;letter-spacing:1.3px;font-weight:700;color:#896426;margin:0 0 12px}
 .payment-card h3{font-size:29px;color:#153780;line-height:1.15;margin:0 0 20px}
 .payment-card>p:not(.payment-day):not(.payment-highlight){font-size:17px;color:#705643;line-height:1.5}
-.payment-highlight{color:#a61b0d;font-size:23px;line-height:1.2;margin:0 0 18px}
+.payment-highlight{color:#9d110c;font-size:23px;line-height:1.2;margin:0 0 18px}
 .payment-highlight strong{display:inline-block;margin-right:8px;font-size:47px;font-weight:700;letter-spacing:-1px;margin-bottom:5px}
 .payment-benefits{padding:17px 0 0 19px;border-top:1px solid #dfc98c;color:#6a503c;font-size:16px;margin:20px 0}
 .payment-benefits li{padding:0 0 13px 3px}.payment-benefits li::marker{color:#bc901f}
 .payment-condition{border-top:1px solid #dfc98c;padding-top:17px}
 .payment-source{margin-top:24px;border-top:1px solid #dfc98c;padding-top:16px}
-.payment-source summary{display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;color:#9c210e;cursor:pointer;font-weight:700;font-size:16px;padding:13px 17px;background:#fff8e6;border:1px solid #dfc98c;border-radius:12px}.payment-source summary::-webkit-details-marker{display:none}.payment-source summary::after{content:"+";font-size:25px;line-height:1}.payment-source[open] summary::after{content:"−"}.payment-source summary:hover{background:#fff0be}
+.payment-source summary{display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;color:#9d110c;cursor:pointer;font-weight:700;font-size:16px;padding:13px 17px;background:#fff8e6;border:1px solid #dfc98c;border-radius:12px}.payment-source summary::-webkit-details-marker{display:none}.payment-source summary::after{content:"+";font-size:25px;line-height:1}.payment-source[open] summary::after{content:"−"}.payment-source summary:hover{background:#fff0be}
 .payment-source summary:focus-visible{outline:3px solid #153780;outline-offset:4px}
 .payment-source a{display:block;width:100%;max-width:620px;margin:24px auto 0}.payment-source img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:12px;border:1px solid #eadabb}
 .payment-source a:focus-visible{outline:3px solid #153780}
@@ -227,7 +227,7 @@ body.detail-open{overflow:hidden}
 
 /* Choose a rotisserie before opening WhatsApp. */
 .rotisserie-order{background:#8e1109;padding:0 29px 27px;color:#fff}
-.rotisserie-order>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #e7c85a;border-radius:14px;padding:15px 20px;background:linear-gradient(135deg,#fff0a0,#eac04d);color:#72120d;font-size:20px;line-height:1.3;font-weight:700;cursor:pointer}
+.rotisserie-order>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #e7c85a;border-radius:14px;padding:15px 20px;background:linear-gradient(135deg,#fff0a0,#eac04d);color:#9d110c;font-size:20px;line-height:1.3;font-weight:700;cursor:pointer}
 .rotisserie-order>summary::-webkit-details-marker{display:none}
 .rotisserie-order>summary>span{font-size:27px;line-height:1}
 .rotisserie-order[open]>summary>span{font-size:0}
@@ -236,7 +236,7 @@ body.detail-open{overflow:hidden}
 .rotisserie-order>summary:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .rotisserie-order-content>p{font-size:16px;color:#f4e3c6;margin:20px 0 17px}
 .rotisserie-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.rotisserie-whatsapp{display:flex;flex-direction:column;min-width:0;background:#fffaf0;color:#72120d;border:1px solid #e5c46d;border-radius:17px;padding:20px 17px;line-height:1.4}
+.rotisserie-whatsapp{display:flex;flex-direction:column;min-width:0;background:#fffaf0;color:#9d110c;border:1px solid #e5c46d;border-radius:17px;padding:20px 17px;line-height:1.4}
 .rotisserie-branch-label{font-size:10px;letter-spacing:1px;font-weight:700;color:#856523;margin-bottom:9px}
 .rotisserie-whatsapp strong{font-size:21px;line-height:1.2;font-weight:700}
 .rotisserie-phone{font-size:13px;color:#7b6252;margin:12px 0 19px}
@@ -268,12 +268,12 @@ body.detail-open{overflow:hidden}
 .christmas-menu-list.menu-dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(13,auto);grid-auto-flow:column;column-gap:40px;align-items:start}
 .menu-dishes li.menu-dish{padding:0;border-bottom:1px solid #deceab99;overflow-wrap:anywhere}
 .menu-dishes li.menu-dish:before{display:none}
-.menu-dish-detail>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 4px;font-weight:700;font-size:18px;line-height:1.35;color:#942113;min-height:49px}
+.menu-dish-detail>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 4px;font-weight:700;font-size:18px;line-height:1.35;color:#9d110c;min-height:49px}
 .menu-dish-detail>summary::-webkit-details-marker{display:none}
 .menu-dish-detail>summary>span{font-size:22px;color:#b18929;flex-shrink:0}
 .menu-dish-detail[open]>summary>span{font-size:0}
 .menu-dish-detail[open]>summary>span:after{content:"−";font-size:22px}
-.menu-dish-detail>summary:hover{color:#671309;background:#f5e4b333}
+.menu-dish-detail>summary:hover{color:#9d110c;background:#f5e4b333}
 .menu-dish-detail>summary:focus-visible{outline:3px solid #153780;outline-offset:1px;border-radius:7px}
 .menu-dish-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;padding:3px 2px 18px}
 .menu-dish-gallery img{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px}
@@ -285,20 +285,20 @@ body.detail-open{overflow:hidden}
  .menu-dishes.is-paged>li[hidden]{display:none}
  .menu-pagination:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px}
  .menu-count{font-size:13px;color:#806346;margin:0}
- .menu-more{font:700 16px Barlow,Arial,sans-serif;color:#7a160d;background:linear-gradient(#fff0a0,#eac04d);border:1px solid #dbb64f;border-radius:12px;min-height:46px;padding:12px 28px;width:100%;cursor:pointer}
+ .menu-more{font:700 16px Barlow,Arial,sans-serif;color:#9d110c;background:linear-gradient(#fff0a0,#eac04d);border:1px solid #dbb64f;border-radius:12px;min-height:46px;padding:12px 28px;width:100%;cursor:pointer}
  .menu-more:focus-visible{outline:3px solid #153780;outline-offset:3px}
 }
 
 /* Christmas dishes use the same expanded view as the product catalog. */
-.menu-dish-open{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:49px;padding:14px 4px;border:0;background:transparent;text-align:left;font:700 18px/1.35 Barlow,Arial,sans-serif;color:#942113;cursor:pointer}
+.menu-dish-open{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:49px;padding:14px 4px;border:0;background:transparent;text-align:left;font:700 18px/1.35 Barlow,Arial,sans-serif;color:#9d110c;cursor:pointer}
 .menu-dish-open>span{font-size:21px;color:#b18929;flex-shrink:0}
-.menu-dish-open:hover{color:#671309;background:#f5e4b333}
+.menu-dish-open:hover{color:#9d110c;background:#f5e4b333}
 .menu-dish-open:focus-visible{outline:3px solid #153780;outline-offset:1px;border-radius:7px}
 .dish-dialog .detail-visual{min-height:300px}
 .dish-photo-pending{font-size:17px;line-height:1.5;color:#876b42;text-align:center;border:1px dashed #cdae6b;border-radius:17px;padding:35px 25px;background:#fff6df}
 .dish-detail-photos{display:grid;gap:18px;width:100%;align-content:center}
 .dish-detail-photos img{display:block;width:100%;height:auto;object-fit:contain;max-height:440px;border-radius:16px}
-.dish-dialog .detail-description h3{font-size:23px;margin:0 0 15px;color:#942113}
+.dish-dialog .detail-description h3{font-size:23px;margin:0 0 15px;color:#9d110c}
 .menu-dish-recipe{font-size:16px;line-height:1.65;margin-bottom:22px}
 .dish-order-link{margin-top:18px;font-size:15px}
 @media(max-width:600px){.dish-dialog .detail-visual{min-height:200px;padding:32px 25px}.dish-photo-pending{font-size:15px;padding:25px 20px}.menu-dish-open{padding:14px 2px}}
@@ -329,7 +329,7 @@ body.detail-open{overflow:hidden}
 .fiestas-heading{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;margin:calc(-1 * var(--fiestas-pad-y)) calc(-1 * var(--fiestas-pad-x)) 0;min-height:clamp(110px,14vw,192px);padding:clamp(28px,4.8vw,62px) 16px clamp(29px,5vw,70px);border-radius:27px 27px 0 0;overflow:hidden}
 .fiestas-heading::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fiestas-art) center top/cover no-repeat;mask-image:linear-gradient(to bottom,#000 18%,transparent 100%)}
 .fiestas-rojo{--fiestas-art:url('assets/titulos/rojo-rectangular.png');--fiestas-ink:#ffe600;--fiestas-shadow:0 2px 0 #661a20,0 2px 7px #4b070de0}
-.fiestas-amarillo{--fiestas-art:url('assets/titulos/amarillo-rectangular.png');--fiestas-ink:#80203a;--fiestas-shadow:none}
+.fiestas-amarillo{--fiestas-art:url('assets/titulos/amarillo-rectangular.png');--fiestas-ink:#9d110c;--fiestas-shadow:none}
 .panel .fiestas-heading h2{margin:0;padding:0;border:0;color:var(--fiestas-ink);font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800;font-size:clamp(47.6px,9.24vw,100.8px);line-height:1.04;letter-spacing:calc(.032142857em - 2px);text-transform:uppercase;text-shadow:var(--fiestas-shadow)}
 .panel .fiestas-rojo h2{-webkit-text-stroke:clamp(.45px,.09vw,1px) #671a22;paint-order:stroke fill}
 .panel .fiestas-heading h2::before,.panel .fiestas-heading h2::after{content:none}
@@ -354,7 +354,7 @@ body.poster-open{overflow:hidden}
 .poster-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;color:inherit}
 .poster-toolbar h2{margin:0;font-size:clamp(18px,4vw,24px);line-height:1.1;color:inherit;font-weight:800}
 .poster-stage{display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
-.poster-expanded{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);object-fit:contain;border-radius:8px;background:#fff;color:#67142b}
+.poster-expanded{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);object-fit:contain;border-radius:8px;background:#fff;color:#9d110c}
 .poster-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px}
 .poster-dialog button{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;color:#ffda68;background:#4b1724;border:1px solid #a27548;border-radius:50%;font:700 28px/1 Barlow,sans-serif;cursor:pointer}
 .poster-dialog button:hover{background:#70263b}
@@ -365,27 +365,27 @@ body.poster-open{overflow:hidden}
 /* Photo menu: preserve the current Christmas artwork, Barlow and yellow accents. */
 #rotiseria .christmas-menu{border-color:var(--gold);background:linear-gradient(175deg,#fff2cb 0,#fffefa 35%,#fff 100%)}
 #rotiseria .christmas-menu-heading{background:transparent;border-bottom:0;padding-bottom:18px}
-#rotiseria .christmas-menu-heading h3{color:#80203a;font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800}
+#rotiseria .christmas-menu-heading h3{color:#9d110c;font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800}
 #rotiseria .christmas-menu-columns{padding:0 24px 24px}
 #christmas-dishes{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:18px;align-items:stretch}
 #christmas-dishes>li.menu-dish{border:0;padding:0;min-width:0;overflow:hidden;border-radius:16px;background:#fff6dd;box-shadow:inset 0 0 0 1px var(--gold)}
 #christmas-dishes>li[hidden]{display:none}
 #christmas-dishes .menu-dish-open{position:relative;isolation:isolate;display:block;min-height:0;width:100%;aspect-ratio:4/5;margin:0;padding:0;border:1px solid var(--gold);border-radius:16px;overflow:hidden;background:#fff6e7;color:#fff;text-align:left}
 #christmas-dishes .menu-dish-photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
-#christmas-dishes .menu-dish-caption{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-height:35%;padding:38px 16px 16px;background:linear-gradient(transparent,#fff6dde8 48%,#fff6dd);color:#80203a}
-#christmas-dishes .menu-dish-title{display:block;color:#80203a;font:800 clamp(18px,2.1vw,25px)/1.12 "Barlow Fiestas",Barlow,sans-serif;text-wrap:balance;text-shadow:none}
-#christmas-dishes .menu-dish-action{display:block;color:#80203a;font:700 14px/1.2 Barlow,sans-serif}
+#christmas-dishes .menu-dish-caption{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-height:35%;padding:38px 16px 16px;background:linear-gradient(transparent,#fff6dde8 48%,#fff6dd);color:#9d110c}
+#christmas-dishes .menu-dish-title{display:block;color:#9d110c;font:800 clamp(18px,2.1vw,25px)/1.12 "Barlow Fiestas",Barlow,sans-serif;text-wrap:balance;text-shadow:none}
+#christmas-dishes .menu-dish-action{display:block;color:#9d110c;font:700 14px/1.2 Barlow,sans-serif}
 #christmas-dishes .menu-dish-open:hover .menu-dish-photo{transform:scale(1.025)}
 #christmas-dishes .menu-dish-open:focus-visible{outline:3px solid #80203a;outline-offset:-5px}
 #rotiseria .menu-pagination:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 0}
 #rotiseria .menu-count{margin:0;color:#806346;font-size:13px}
-#rotiseria .menu-more{width:auto;min-width:200px;min-height:46px;padding:12px 28px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(#fff0a0,#eac04d);color:#80203a;font:700 17px/1.2 Barlow,sans-serif;cursor:pointer}
+#rotiseria .menu-more{width:auto;min-width:200px;min-height:46px;padding:12px 28px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(#fff0a0,#eac04d);color:#9d110c;font:700 17px/1.2 Barlow,sans-serif;cursor:pointer}
 #rotiseria .menu-more:hover{background:#f9ecc0}
 #rotiseria .menu-more:focus-visible{outline:3px solid #80203a;outline-offset:3px}
-#rotiseria .christmas-menu-orders,#rotiseria .rotisserie-order{background:#fff2cb;color:#80203a}
-#rotiseria .christmas-menu-orders strong{color:#80203a}
+#rotiseria .christmas-menu-orders,#rotiseria .rotisserie-order{background:#fff2cb;color:#9d110c}
+#rotiseria .christmas-menu-orders strong{color:#9d110c}
 #rotiseria .christmas-menu-orders p,#rotiseria .rotisserie-order-content>p{color:#7b6252}
-#rotiseria .rotisserie-order>summary{background:var(--gold);border-color:var(--gold);color:#80203a}
+#rotiseria .rotisserie-order>summary{background:var(--gold);border-color:var(--gold);color:#9d110c}
 @media(max-width:850px){
  #rotiseria .christmas-menu-columns{padding:0 14px 20px}
  #christmas-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
