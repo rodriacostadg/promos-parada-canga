@@ -67,13 +67,15 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
       if (illustration) visual.append(illustration.cloneNode(true));
     }
     find('.detail-presentation').textContent = isDish ? 'Menú navideño · Rotisería Parada Canga' : (card.querySelector('.product-presentation')?.textContent || 'Canasta de 7 productos');
-    const price = card.querySelector('.product-price');
+    const price = card.querySelector('.product-price:not([hidden])');
     find('.detail-price').replaceChildren(...(price ? [price.cloneNode(true)] : []));
     find('.detail-price').hidden = !price;
     find('.detail-unit').textContent = card.querySelector('.product-unit')?.textContent || '';
     find('.detail-unit').hidden = isDish;
     const description = find('.detail-description');
     description.replaceChildren();
+    const reference = card.querySelector('.offer-photo-ref');
+    if (reference) description.append(reference.cloneNode(true));
     if (isDish) {
       const recipe = dishContent.querySelector('.menu-dish-recipe');
       if (recipe?.textContent.trim()) {

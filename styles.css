@@ -419,3 +419,57 @@ body.poster-open{overflow:hidden}
 /* Flat buttons throughout the landing; preserve card and panel styling. */
 button,.button,[role="button"],summary{box-shadow:none}
 #sucursales .branch-access .button{background:#9d110c;color:#fff;box-shadow:none}
+
+
+/* Ofertas de Fiestas: catálogo y filtros por rubro. */
+#supermercado .offer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
+#supermercado .offer-nav button{padding:.3rem .7rem;border:1px solid #d9a72b;border-radius:50px;background:#fffdf6;color:#7e1c13;font-size:14px;font-weight:700}
+#supermercado .offer-group{margin:0 0 1.8rem;scroll-margin-top:25px}
+#supermercado .offer-group h3.offer-group-title{font-size:clamp(23px,4vw,32px);margin:0 0 .5rem;color:#80203a}
+#supermercado .offer-group .product-card h3{min-height:2.28em;line-height:1.14;overflow-wrap:anywhere}
+#supermercado .offer-group .product-photo{background:radial-gradient(ellipse at 50% 80%,#fffae4 0,transparent 68%)}
+#supermercado .offer-group .product-photo>img{max-height:100%;max-width:100%;object-fit:contain}
+#supermercado .photo-pending{color:#866a4e;text-align:center;border:1px dashed #e0c896;border-radius:15px;display:grid;place-items:center;align-content:center;gap:.3rem;width:100%;height:100%;font-size:12px;line-height:1.25}
+#supermercado .photo-pending svg{width:32px;height:30px;stroke:currentColor;fill:none;opacity:.55}
+#supermercado .offer-datum{display:inline-block;background:#f9efdc;border-radius:6px;color:#88652b;font-size:11px;padding:.16rem .35rem;margin-bottom:.25rem;font-weight:700}
+#supermercado .product-card .product-price{margin-top:auto}
+#supermercado .product-unit{line-height:1.25}
+#supermercado .offer-group .product-card:has(.offer-datum) .product-price{opacity:.82}
+@media(min-width:1050px){#supermercado .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){#supermercado .offer-group .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#supermercado .product-unit{display:block;min-height:2.1em;margin:7px 0 0;font-size:clamp(10px,1.2vw,13px)}
+#supermercado .product-open [aria-hidden="true"]{display:none}
+/* Category tiles: equal widths and heights, including the centered fifth tile. */
+#supermercado .offer-nav{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;
+ gap:8px;width:min(100%,26rem);margin:0 auto 1.6rem
+}
+#supermercado .offer-nav button{
+ grid-column:span 2;display:grid;place-items:center;min-width:0;min-height:48px;
+ padding:6px 8px;text-align:center;line-height:1.14;border-radius:11px;
+ font-size:clamp(13px,2.5vw,16px);box-shadow:none
+}
+#supermercado .offer-nav button:hover{background:#fff0c6}
+#supermercado .offer-nav button:focus-visible{outline:2px solid #80203a;outline-offset:2px}
+@media(min-width:601px){
+ #supermercado .offer-nav{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,35rem);gap:10px}
+ #supermercado .offer-nav button{grid-column:auto}
+}
+@media(min-width:1024px){
+ #supermercado .offer-nav{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,60rem)}
+}
+
+#supermercado .offer-nav{margin-bottom:.65rem}
+#supermercado .offer-nav button{font-family:inherit;cursor:pointer}
+#supermercado .offer-nav button[aria-pressed="true"]{background:#80203a;color:white;border-color:#80203a}
+#supermercado .offer-filter-tools{min-height:48px;margin:0 0 .8rem;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;color:#80203a}
+#supermercado .offer-filter-status{margin:0;font-size:14px}
+#supermercado .offer-filter-reset{min-height:44px;padding:4px 10px;color:#80203a;background:none;font:700 14px/1.2 Barlow,Arial,sans-serif;border:none;border-radius:8px;text-decoration:underline;cursor:pointer}
+#supermercado .offer-filter-reset:focus-visible{outline:2px solid #80203a;outline-offset:2px}
+#supermercado .offer-group[hidden],#supermercado .offer-filter-reset[hidden]{display:none!important}
+#supermercado .offer-photo-ref,.product-detail .offer-photo-ref{font-size:13px;color:#765139;margin:0 0 3px;line-height:1.15}
+#catalogo-ofertas-fiestas[hidden],.offer-price-dated[hidden],#supermercado.has-active-offer-filter #ofertas-semanales-05-dic{display:none!important}
+#supermercado .offer-catalog-note{line-height:1.4;margin:0 0 1rem;text-align:center;color:#694631}
+#supermercado .offer-consult{font-weight:700;color:#80203a}
+#supermercado .product-card{border-color:#ffe600}
