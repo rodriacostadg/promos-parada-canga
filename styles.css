@@ -14,7 +14,7 @@ nav{display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:
 .offer-title{display:block;width:min(790px,100%);height:auto;margin:0 auto;filter:drop-shadow(0 12px 13px #31000044)}
 .campaign{font-size:clamp(24px,3.1vw,38px);font-weight:700;margin:2px 0 8px;text-shadow:0 2px 5px #41000066;line-height:1.2}
 .banner-description{font-size:18px;margin:12px 0 24px}
-.button{display:inline-block;padding:13px 25px;border-radius:14px;font-size:17px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 4px 0 #58060038}.button-gold{background:linear-gradient(#fff14d,#ffda00);color:#9d110c}.button-blue{background:linear-gradient(#235188,#142367);color:white}.button:hover{filter:brightness(1.06)}
+.button{display:inline-block;padding:13px 25px;border-radius:14px;font-size:17px;font-weight:700;line-height:1.4;text-align:center;box-shadow:none}.button-gold{background:linear-gradient(#fff14d,#ffda00);color:#9d110c}.button-blue{background:linear-gradient(#235188,#142367);color:white}.button:hover{filter:brightness(1.06)}
 .panel{position:relative;background:linear-gradient(175deg,#fff2cb 0,#fffefa 35%,#fff 100%);border:2px solid #660900;border-radius:30px;margin:0 0 32px;padding:40px 42px;box-shadow:0 0 0 5px #660900,0 0 0 7px #ffe600,0 13px 26px #31000040}
 h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700;color:#9d110c;text-transform:uppercase}
 .eyebrow{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:1.7px;line-height:1.5;color:#856523}
@@ -100,7 +100,7 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 .product-card,.basket-card{position:relative;padding-bottom:58px}
 .product-open{position:absolute;inset:0;width:100%;border:0;border-radius:22px;background:transparent;color:#9d110c;cursor:pointer;font:700 14px Barlow,Arial,sans-serif;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 19px}
 .product-open>span{border-bottom:1px solid #bc8f39;padding-bottom:2px}
-.product-open:hover{box-shadow:inset 0 0 0 2px #cf9b20}
+.product-open:hover{box-shadow:none}
 .product-open:focus-visible{outline:3px solid #153780;outline-offset:4px}
 body.detail-open{overflow:hidden}
 .product-dialog{padding:0;border:1px solid #dcc7a7;border-radius:26px;width:min(960px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;color:#9d110c;background:#fffdf8;box-shadow:0 24px 80px #21060066}
@@ -415,3 +415,7 @@ body.poster-open{overflow:hidden}
 #sucursales .branch-access{max-width:none;margin:20px 0 0;text-align:center}
 @media(max-width:850px){#sucursales .branches-map iframe{height:400px}}
 @media(max-width:520px){#sucursales .branches-map{border-radius:12px}#sucursales .branches-map iframe{height:360px}#sucursales .branch-access .button{font-size:15px}}
+
+/* Flat buttons throughout the landing; preserve card and panel styling. */
+button,.button,[role="button"],summary{box-shadow:none}
+#sucursales .branch-access .button{background:#9d110c;color:#fff;box-shadow:none}
