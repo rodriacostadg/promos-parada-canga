@@ -384,9 +384,13 @@ body.poster-open{overflow:hidden}
 #rotiseria .menu-more:hover{background:#f9ecc0}
 #rotiseria .menu-more:focus-visible{outline:3px solid #80203a;outline-offset:3px}
 #rotiseria .christmas-menu-orders,#rotiseria .rotisserie-order{background:#fff2cb;color:#9d110c}
-#rotiseria .christmas-menu-orders strong{color:#9d110c}
+#rotiseria .christmas-menu-orders{justify-content:center;text-align:center;padding:28px 24px 22px}
+#rotiseria .christmas-menu-orders strong{color:#9d110c;font-size:clamp(27px,3.5vw,36px);font-weight:800;line-height:1.2}
 #rotiseria .christmas-menu-orders p,#rotiseria .rotisserie-order-content>p{color:#7b6252}
-#rotiseria .rotisserie-order>summary{background:var(--gold);border-color:var(--gold);color:#9d110c}
+#rotiseria .rotisserie-order>summary{position:relative;justify-content:center;width:min(100%,460px);min-height:56px;margin:0 auto;padding:16px 48px;background:#146b40;border-color:#146b40;color:#fff;text-align:center;font-size:clamp(18px,2.2vw,22px);box-shadow:none}
+#rotiseria .rotisserie-order>summary>span{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+#rotiseria .rotisserie-order>summary:hover{background:#146b40;filter:none}
+#rotiseria .rotisserie-order>summary:focus-visible{outline:3px solid #146b40;outline-offset:4px}
 @media(max-width:850px){
  #rotiseria .christmas-menu-columns{padding:0 14px 20px}
  #christmas-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
