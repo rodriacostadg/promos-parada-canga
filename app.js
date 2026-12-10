@@ -78,7 +78,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
       const recipe = dishContent.querySelector('.menu-dish-recipe');
       if (recipe?.textContent.trim()) {
         const heading = document.createElement('h3');
-        heading.textContent = 'Receta';
+        heading.textContent = 'Ingredientes';
         description.append(heading, recipe.cloneNode(true));
       }
       const orders = document.createElement('p');
