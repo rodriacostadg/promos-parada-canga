@@ -473,3 +473,78 @@ button,.button,[role="button"],summary{box-shadow:none}
 #supermercado .offer-catalog-note{line-height:1.4;margin:0 0 1rem;text-align:center;color:#694631}
 #supermercado .offer-consult{font-weight:700;color:#80203a}
 #supermercado .product-card{border-color:#ffe600}
+
+/* Ofertas: dos fichas legibles también en pantallas angostas. */
+@media (max-width:600px){
+ #supermercado .offer-group .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #supermercado .offer-group .product-card{
+  --offer-photo-height:clamp(104px,30vw,151px);
+  container-type:inline-size;padding:9px 10px 42px;border-radius:17px;
+ }
+ #supermercado .offer-group .product-photo{
+  flex:none;height:var(--offer-photo-height);padding:0;margin:0 0 9px;overflow:hidden;
+ }
+ #supermercado .offer-group .product-photo>img{
+  flex:none;
+  width:min(var(--image-width,92%),calc(var(--offer-photo-height) * var(--image-height-ratio,.9)));
+  height:auto;max-width:none;max-height:none;
+  transform:translate(var(--image-offset-x,0%),var(--image-offset-y,0%));
+ }
+ #supermercado .photo-pending{height:90%;padding:6px;font-size:13px;color:#765139;text-wrap:balance}
+ #supermercado .offer-group .product-info{display:flex;flex-direction:column;min-width:0;flex:1 0 auto}
+ #supermercado .offer-group .product-card h3{
+  font-size:clamp(16px,4.35vw,20px);line-height:1.16;min-height:0;margin:0 0 5px;
+  overflow-wrap:break-word;word-break:normal;hyphens:auto;
+ }
+ #supermercado .offer-group .product-presentation{font-size:14px;line-height:1.25;color:#694631;margin:0 0 6px}
+ #supermercado .offer-group .offer-photo-ref{order:1;font-size:12px;line-height:1.25;margin:0 0 7px}
+ #supermercado .offer-group .product-price{
+  flex:none;inline-size:100%;max-inline-size:100%;min-inline-size:0;min-block-size:39px;
+  box-sizing:border-box;align-items:baseline;justify-content:center;gap:3px;
+  margin-top:auto;padding:7px 4px;border-radius:10px;white-space:nowrap;
+ }
+ #supermercado .offer-group .product-price .amount{
+  flex:none;font-size:clamp(19px,5.4vw,29px);font-size:clamp(18px,21cqi,28px);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+ }
+ #supermercado .offer-group .product-price .currency{
+  flex:none;font-size:clamp(13px,3.5vw,17px);font-size:clamp(12px,13cqi,16px);align-self:baseline;margin:0;
+ }
+ #supermercado .offer-group .product-unit{font-size:13px;line-height:1.22;min-height:3.66em;margin:6px 0 0;text-wrap:pretty}
+ #supermercado .offer-group .offer-consult{align-content:end}
+ #supermercado .offer-group .product-open{padding:0 8px 12px;font-size:14px}
+}
+
+/* Ajuste óptico según el área visible de cada recorte. */
+@media (max-width:600px){
+ #supermercado .offer-group .product-photo>img[src$="0e8d6571894971ca.webp"]{--image-width:91.00%;--image-height-ratio:0.2351;--image-offset-x:0.00%;--image-offset-y:0.00%}
+ #supermercado .offer-group .product-photo>img[src$="13bd9663c7eacee7.webp"]{--image-width:91.00%;--image-height-ratio:0.7176;--image-offset-x:0.00%;--image-offset-y:0.07%}
+ #supermercado .offer-group .product-photo>img[src$="19a1667057544d8d.webp"]{--image-width:91.00%;--image-height-ratio:3.0194;--image-offset-x:0.00%;--image-offset-y:0.00%}
+ #supermercado .offer-group .product-photo>img[src$="289b7f083dddd3c6.webp"]{--image-width:105.60%;--image-height-ratio:2.2667;--image-offset-x:0.15%;--image-offset-y:-2.21%}
+ #supermercado .offer-group .product-photo>img[src$="2e737b13ed103e18.webp"]{--image-width:185.27%;--image-height-ratio:1.5948;--image-offset-x:0.00%;--image-offset-y:-0.55%}
+ #supermercado .offer-group .product-photo>img[src$="2f3298642c048ed3.webp"]{--image-width:153.93%;--image-height-ratio:1.6861;--image-offset-x:0.29%;--image-offset-y:0.66%}
+ #supermercado .offer-group .product-photo>img[src$="2fb8321f38136f81.webp"]{--image-width:91.89%;--image-height-ratio:1.3940;--image-offset-x:-0.07%;--image-offset-y:0.21%}
+ #supermercado .offer-group .product-photo>img[src$="32a7e923cef3d6fe.webp"]{--image-width:249.84%;--image-height-ratio:0.6180;--image-offset-x:-0.22%;--image-offset-y:0.07%}
+ #supermercado .offer-group .product-photo>img[src$="46653dabe88dba29.webp"]{--image-width:123.90%;--image-height-ratio:0.3080;--image-offset-x:0.00%;--image-offset-y:0.00%}
+ #supermercado .offer-group .product-photo>img[src$="5ab85bc824458d6e.webp"]{--image-width:91.00%;--image-height-ratio:0.2426;--image-offset-x:0.00%;--image-offset-y:0.07%}
+ #supermercado .offer-group .product-photo>img[src$="5d9d6e6d177d642d.webp"]{--image-width:368.33%;--image-height-ratio:0.8626;--image-offset-x:0.00%;--image-offset-y:0.29%}
+ #supermercado .offer-group .product-photo>img[src$="60574b43be5c6c98.webp"]{--image-width:91.25%;--image-height-ratio:0.6100;--image-offset-x:0.14%;--image-offset-y:0.18%}
+ #supermercado .offer-group .product-photo>img[src$="66807b303ac17f83.webp"]{--image-width:124.56%;--image-height-ratio:1.2066;--image-offset-x:0.00%;--image-offset-y:0.07%}
+ #supermercado .offer-group .product-photo>img[src$="754326e21e889a39.webp"]{--image-width:210.48%;--image-height-ratio:1.3906;--image-offset-x:0.29%;--image-offset-y:-0.99%}
+ #supermercado .offer-group .product-photo>img[src$="791185115835a53e.webp"]{--image-width:203.55%;--image-height-ratio:0.8392;--image-offset-x:0.00%;--image-offset-y:1.69%}
+ #supermercado .offer-group .product-photo>img[src$="892644b232cdfb9a.webp"]{--image-width:94.27%;--image-height-ratio:1.0080;--image-offset-x:0.07%;--image-offset-y:0.36%}
+ #supermercado .offer-group .product-photo>img[src$="8b726e4c9e62d357.webp"]{--image-width:97.99%;--image-height-ratio:0.8336;--image-offset-x:0.17%;--image-offset-y:-0.21%}
+ #supermercado .offer-group .product-photo>img[src$="8c8c027e11b7aaa4.webp"]{--image-width:91.37%;--image-height-ratio:0.6667;--image-offset-x:-0.20%;--image-offset-y:0.07%}
+ #supermercado .offer-group .product-photo>img[src$="9331b46bd6fe5005.webp"]{--image-width:110.30%;--image-height-ratio:0.2822;--image-offset-x:-0.42%;--image-offset-y:-0.25%}
+ #supermercado .offer-group .product-photo>img[src$="a4fe2d4c9c62d5c3.webp"]{--image-width:162.94%;--image-height-ratio:0.6670;--image-offset-x:0.22%;--image-offset-y:-0.15%}
+ #supermercado .offer-group .product-photo>img[src$="a7dd8e67aeb04c61.webp"]{--image-width:172.85%;--image-height-ratio:1.4357;--image-offset-x:-1.03%;--image-offset-y:-0.88%}
+ #supermercado .offer-group .product-photo>img[src$="b60bc2d9f9a38410.webp"]{--image-width:95.72%;--image-height-ratio:0.5708;--image-offset-x:-0.67%;--image-offset-y:-0.62%}
+ #supermercado .offer-group .product-photo>img[src$="bdbeeb8923124a18.webp"]{--image-width:92.02%;--image-height-ratio:0.9988;--image-offset-x:0.00%;--image-offset-y:0.30%}
+ #supermercado .offer-group .product-photo>img[src$="d71059fa2fa2343d.webp"]{--image-width:113.87%;--image-height-ratio:0.3305;--image-offset-x:0.84%;--image-offset-y:-0.56%}
+ #supermercado .offer-group .product-photo>img[src$="e051427ae7002480.webp"]{--image-width:91.00%;--image-height-ratio:0.8876;--image-offset-x:0.00%;--image-offset-y:0.00%}
+ #supermercado .offer-group .product-photo>img[src$="e317c46f4d9d6eed.webp"]{--image-width:91.26%;--image-height-ratio:1.0454;--image-offset-x:0.00%;--image-offset-y:0.00%}
+ #supermercado .offer-group .product-photo>img[src$="ee4409cfdff9c6ea.webp"]{--image-width:91.00%;--image-height-ratio:0.9220;--image-offset-x:0.00%;--image-offset-y:0.87%}
+ #supermercado .offer-group .product-photo>img[src$="eeae9c1fbc5249dd.webp"]{--image-width:91.00%;--image-height-ratio:0.2818;--image-offset-x:0.00%;--image-offset-y:0.00%}
+ #supermercado .offer-group .product-photo>img[src$="f1eb590183f4cf1b.webp"]{--image-width:91.00%;--image-height-ratio:2.0160;--image-offset-x:0.00%;--image-offset-y:2.49%}
+ #supermercado .offer-group .product-photo>img[src$="f7cbf5f407e6cb3e.webp"]{--image-width:91.13%;--image-height-ratio:1.3000;--image-offset-x:0.07%;--image-offset-y:-0.10%}
+}
