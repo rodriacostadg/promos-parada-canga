@@ -349,15 +349,6 @@
   </section>
   <section class="panel department" id="supermercado" aria-labelledby="supermercado-title">
     <div class="fiestas-heading fiestas-amarillo"><h2 id="supermercado-title">Ofertas</h2></div>
-    <div class="dated-offers" id="ofertas-semanales-05-dic" data-offer-start="2026-12-05T00:00:00-03:00" data-offer-end="2026-12-12T00:00:00-03:00" hidden>
-      <h3>Ofertas destacadas</h3>
-      <p>Del 5 al 11 de diciembre inclusive</p>
-      <ul>
-        <li><span><strong>Aceite de girasol Legítimo</strong><small>1,5 L</small></span><strong class="dated-offer-price">$5.299</strong></li>
-        <li><span><strong>Leche Tregar larga vida</strong><small>1 L</small></span><strong class="dated-offer-price">$1.750</strong></li>
-        <li><span><strong>Yerba Rosamonte Plus tradicional</strong><small>500 g</small></span><strong class="dated-offer-price">$1.990</strong></li>
-      </ul>
-    </div>
     <div id="catalogo-ofertas-fiestas" data-offer-start="2026-12-10T00:00:00-03:00" data-offer-end="2027-01-07T00:00:00-03:00" hidden>
       <p class="offer-catalog-note catalog-note">Consultá la vigencia de las ofertas y la disponibilidad en tu sucursal.</p>
 <div class="offer-nav" role="group" aria-label="Filtrar ofertas por rubro"><button type="button" aria-pressed="false" aria-controls="rubro-0">Bebidas</button><button type="button" aria-pressed="false" aria-controls="rubro-1">Almacén y dulces</button><button type="button" aria-pressed="false" aria-controls="rubro-2">Panificados</button><button type="button" aria-pressed="false" aria-controls="rubro-3">Carnicería</button><button type="button" aria-pressed="false" aria-controls="rubro-4">Fiambrería</button><button type="button" aria-pressed="false" aria-controls="rubro-5">Congelados</button></div><div class="offer-filter-tools"><p class="offer-filter-status" role="status">36 productos · Todos los rubros</p><button class="offer-filter-reset" type="button" hidden>Ver todas las ofertas</button></div>
@@ -589,8 +580,7 @@
       block.hidden = !(now >= start && now < end);
       for (const boundary of [start, end]) if (boundary > now) next = Math.min(next, boundary);
     }
-    fallback.hidden = !document.getElementById('ofertas-semanales-05-dic').hidden ||
-      !document.getElementById('catalogo-ofertas-fiestas').hidden;
+    fallback.hidden = !document.getElementById('catalogo-ofertas-fiestas').hidden;
     if (Number.isFinite(next)) timer = setTimeout(refresh, Math.min(next - now + 100, 2147483647));
   };
   refresh();
