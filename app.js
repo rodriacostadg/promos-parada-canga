@@ -182,7 +182,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
  smallScreen.addEventListener('change', () => setOpen(false));
 })();
 
-/* Show the Christmas menu in batches of ten on phones and tablets. */
+/* Keep the photo menu compact, with complete rows at each breakpoint. */
 (() => {
  const list = document.querySelector('#christmas-dishes');
  const controls = document.querySelector('.menu-pagination');
@@ -191,23 +191,26 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
  const button = controls.querySelector('.menu-more');
  const count = controls.querySelector('.menu-count');
  const mobile = matchMedia('(max-width:850px)');
- let visible = 10;
+ const batchSize = () => mobile.matches ? 10 : 9;
+ let visible = batchSize();
  const render = () => {
    items.forEach((item, index) => {
-     item.hidden = mobile.matches && index >= visible;
+     item.hidden = index >= visible;
      if (item.hidden) item.querySelector('details')?.removeAttribute('open');
    });
-   controls.hidden = !mobile.matches || items.length <= 10;
-   list.classList.toggle('is-paged', mobile.matches);
-   button.textContent = visible >= items.length ? 'Ver menos' : 'Ver más';
-   button.setAttribute('aria-expanded', String(visible > 10));
+   controls.hidden = items.length <= batchSize();
+   list.classList.add('is-paged');
+   button.textContent = visible >= items.length ? 'Ver menos platos' : 'Ver más platos';
+   button.setAttribute('aria-expanded', String(visible > batchSize()));
    count.textContent = 'Mostrando ' + Math.min(visible, items.length) + ' de ' + items.length + ' platos';
  };
  button.addEventListener('click', () => {
-   visible = visible >= items.length ? 10 : Math.min(visible + 10, items.length);
+   const collapsing = visible >= items.length;
+   visible = collapsing ? batchSize() : Math.min(visible + batchSize(), items.length);
    render();
+   if (collapsing) list.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  });
- mobile.addEventListener('change', () => { visible = 10; render(); });
+ mobile.addEventListener('change', () => { visible = batchSize(); render(); });
  render();
 })();
 
@@ -304,3 +307,4 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
     if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.3) show(dx < 0 ? 1 : -1);
   }, {passive: true});
 })();
+

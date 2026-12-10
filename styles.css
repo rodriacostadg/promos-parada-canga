@@ -361,3 +361,44 @@ body.poster-open{overflow:hidden}
 .poster-dialog button:focus-visible{outline:2px solid #ffda68;outline-offset:2px}
 .poster-count{min-width:64px;text-align:center;font-weight:700}
 .poster-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Photo menu: preserve the current Christmas artwork, Barlow and yellow accents. */
+#rotiseria .christmas-menu{border-color:var(--gold);background:#80203a}
+#rotiseria .christmas-menu-heading{background:transparent;border-bottom:0;padding-bottom:18px}
+#rotiseria .christmas-menu-heading h3{color:var(--gold);font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800}
+#rotiseria .christmas-menu-columns{padding:0 24px 24px}
+#christmas-dishes{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:18px;align-items:stretch}
+#christmas-dishes>li.menu-dish{border:0;padding:0;min-width:0;overflow:hidden;border-radius:16px;background:#65172d;box-shadow:inset 0 0 0 1px var(--gold)}
+#christmas-dishes>li[hidden]{display:none}
+#christmas-dishes .menu-dish-open{position:relative;isolation:isolate;display:block;min-height:0;width:100%;aspect-ratio:4/5;margin:0;padding:0;border:1px solid var(--gold);border-radius:16px;overflow:hidden;background:#fff6e7;color:#fff;text-align:left}
+#christmas-dishes .menu-dish-photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+#christmas-dishes .menu-dish-caption{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-height:35%;padding:38px 16px 16px;background:linear-gradient(transparent,#65172de8 48%,#65172d);color:#fff}
+#christmas-dishes .menu-dish-title{display:block;color:#fff8e5;font:800 clamp(18px,2.1vw,25px)/1.12 "Barlow Fiestas",Barlow,sans-serif;text-wrap:balance;text-shadow:0 1px 3px #36081688}
+#christmas-dishes .menu-dish-action{display:block;color:var(--gold);font:700 14px/1.2 Barlow,sans-serif}
+#christmas-dishes .menu-dish-open:hover .menu-dish-photo{transform:scale(1.025)}
+#christmas-dishes .menu-dish-open:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+#rotiseria .menu-pagination:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 0}
+#rotiseria .menu-count{margin:0;color:#fff1ce;font-size:13px}
+#rotiseria .menu-more{width:auto;min-width:200px;min-height:46px;padding:12px 28px;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font:700 17px/1.2 Barlow,sans-serif;cursor:pointer}
+#rotiseria .menu-more:hover{background:#65172d}
+#rotiseria .menu-more:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#rotiseria .christmas-menu-orders,#rotiseria .rotisserie-order{background:#80203a}
+#rotiseria .christmas-menu-orders strong{color:var(--gold)}
+#rotiseria .rotisserie-order>summary{background:var(--gold);border-color:var(--gold);color:#80203a}
+@media(max-width:850px){
+ #rotiseria .christmas-menu-columns{padding:0 14px 20px}
+ #christmas-dishes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #christmas-dishes>li.menu-dish,#christmas-dishes .menu-dish-open{border-radius:12px}
+ #christmas-dishes .menu-dish-caption{padding:28px 10px 12px;gap:6px;min-height:40%}
+ #christmas-dishes .menu-dish-title{font-size:clamp(15px,3.8vw,23px)}
+ #christmas-dishes .menu-dish-action{font-size:12px}
+}
+@media(max-width:390px){
+ #rotiseria .christmas-menu-columns{padding-inline:10px}
+ #christmas-dishes{gap:9px}
+ #christmas-dishes .menu-dish-caption{padding-inline:8px}
+ #christmas-dishes .menu-dish-title{font-size:14px}
+ #christmas-dishes .menu-dish-action{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#christmas-dishes .menu-dish-photo{transition:none}#christmas-dishes .menu-dish-open:hover .menu-dish-photo{transform:none}}
+
