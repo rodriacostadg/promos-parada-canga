@@ -327,7 +327,8 @@ body.detail-open{overflow:hidden}
 
 @font-face{font-family:"Barlow Fiestas";src:url("assets/titulos/barlow-extrabold.ttf") format("truetype");font-style:normal;font-weight:800;font-display:swap}
 .panel:has(>.fiestas-heading){--fiestas-pad-x:42px;--fiestas-pad-y:40px}
-.fiestas-heading{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;margin:calc(-1 * var(--fiestas-pad-y)) calc(-1 * var(--fiestas-pad-x)) 0;min-height:clamp(110px,14vw,192px);padding:clamp(28px,4.8vw,62px) 16px clamp(29px,5vw,70px);border-radius:27px 27px 0 0;overflow:hidden}
+/* Bring the content closer without changing the title's position or size. */
+.fiestas-heading{--fiestas-heading-min:clamp(110px,14vw,192px);--fiestas-heading-end:clamp(29px,5vw,70px);--fiestas-title-lift:clamp(11.2px,1.92vw,24.8px);--fiestas-content-lift:calc((var(--fiestas-heading-end) + var(--fiestas-title-lift)) * .35);position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;margin:calc(-1 * var(--fiestas-pad-y)) calc(-1 * var(--fiestas-pad-x)) 0;min-height:calc(var(--fiestas-heading-min) - var(--fiestas-content-lift));padding:clamp(28px,4.8vw,62px) 16px calc(var(--fiestas-heading-end) - var(--fiestas-content-lift));border-radius:27px 27px 0 0;overflow:hidden}
 .fiestas-heading::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fiestas-art) center top/cover no-repeat;mask-image:linear-gradient(to bottom,#000 18%,transparent 100%)}
 .fiestas-rojo{--fiestas-art:url('assets/titulos/rojo-rectangular.png');--fiestas-ink:#ffe600;--fiestas-shadow:0 2px 0 #661a20,0 2px 7px #4b070de0}
 .fiestas-amarillo{--fiestas-art:url('assets/titulos/amarillo-rectangular.png');--fiestas-ink:#9d110c;--fiestas-shadow:none}
@@ -336,7 +337,7 @@ body.detail-open{overflow:hidden}
 .panel .fiestas-heading h2::before,.panel .fiestas-heading h2::after{content:none}
 .branches:has(>.fiestas-heading){display:block}
 @media(max-width:850px){.panel:has(>.fiestas-heading){--fiestas-pad-x:24px;--fiestas-pad-y:28px}.fiestas-heading{border-radius:23px 23px 0 0}}
-@media(max-width:520px){.fiestas-heading{padding-inline:8px;min-height:106px}.panel .fiestas-heading h2{font-size:clamp(35px,10.78vw,54.6px)}}
+@media(max-width:520px){.fiestas-heading{padding-inline:8px;--fiestas-heading-min:106px}.panel .fiestas-heading h2{font-size:clamp(35px,10.78vw,54.6px)}}
 
 
 /* The artwork follows the inside of the panel's 2px border. */
@@ -345,7 +346,7 @@ body.detail-open{overflow:hidden}
 @media(max-width:850px){.panel:has(>.fiestas-heading){--fiestas-inner-radius:24px}}
 
 /* Reduce the gap above the title without moving the background. */
-.panel .fiestas-heading h2{transform:translateY(clamp(-24.8px,-1.92vw,-11.2px))}
+.panel .fiestas-heading h2{transform:translateY(calc(-1 * var(--fiestas-title-lift)))}
 
 /* Enlarged posters: independent Canastas and Tarjetas galleries. */
 body.poster-open{overflow:hidden}
@@ -460,17 +461,17 @@ button,.button,[role="button"],summary{box-shadow:none}
  #supermercado .offer-nav{grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,60rem)}
 }
 
-#supermercado .offer-nav{margin-bottom:.65rem}
+#supermercado .offer-nav{margin-bottom:.425rem}
 #supermercado .offer-nav button{font-family:inherit;cursor:pointer}
 #supermercado .offer-nav button[aria-pressed="true"]{background:#80203a;color:white;border-color:#80203a}
-#supermercado .offer-filter-tools{min-height:48px;margin:0 0 .8rem;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;color:#80203a}
+#supermercado .offer-filter-tools{min-height:48px;margin:0 0 .52rem;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;color:#80203a}
 #supermercado .offer-filter-status{margin:0;font-size:14px}
 #supermercado .offer-filter-reset{min-height:44px;padding:4px 10px;color:#80203a;background:none;font:700 14px/1.2 Barlow,Arial,sans-serif;border:none;border-radius:8px;text-decoration:underline;cursor:pointer}
 #supermercado .offer-filter-reset:focus-visible{outline:2px solid #80203a;outline-offset:2px}
 #supermercado .offer-group[hidden],#supermercado .offer-filter-reset[hidden]{display:none!important}
 #supermercado .offer-photo-ref,.product-detail .offer-photo-ref{font-size:13px;color:#765139;margin:0 0 3px;line-height:1.15}
 #catalogo-ofertas-fiestas[hidden],.offer-price-dated[hidden],#supermercado.has-active-offer-filter #ofertas-semanales-05-dic{display:none!important}
-#supermercado .offer-catalog-note{line-height:1.4;margin:0 0 1rem;text-align:center;color:#694631}
+#supermercado .offer-catalog-note{line-height:1.4;margin:0 0 .65rem;text-align:center;color:#694631}
 #supermercado .offer-consult{font-weight:700;color:#80203a}
 #supermercado .product-card{border-color:#ffe600}
 
