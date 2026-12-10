@@ -469,6 +469,8 @@ button,.button,[role="button"],summary{box-shadow:none}
 #supermercado .offer-filter-reset{min-height:44px;padding:4px 10px;color:#80203a;background:none;font:700 14px/1.2 Barlow,Arial,sans-serif;border:none;border-radius:8px;text-decoration:underline;cursor:pointer}
 #supermercado .offer-filter-reset:focus-visible{outline:2px solid #80203a;outline-offset:2px}
 #supermercado .offer-group[hidden],#supermercado .offer-filter-reset[hidden]{display:none!important}
+#supermercado .product-info > .offer-photo-ref--detail-only{display:none}
+#supermercado .offer-image-label{margin:0 0 3px;color:#765139;font-size:12px;line-height:1.2}
 #supermercado .offer-photo-ref,.product-detail .offer-photo-ref{font-size:13px;color:#765139;margin:0 0 3px;line-height:1.15}
 #catalogo-ofertas-fiestas[hidden],.offer-price-dated[hidden],#supermercado.has-active-offer-filter #ofertas-semanales-05-dic{display:none!important}
 #supermercado .offer-catalog-note{line-height:1.4;margin:0 0 .65rem;text-align:center;color:#694631}
