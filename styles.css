@@ -408,3 +408,10 @@ body.poster-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){#christmas-dishes .menu-dish-photo{transition:none}#christmas-dishes .menu-dish-open:hover .menu-dish-photo{transform:none}}
 
+
+/* Interactive Google Maps in the existing branches panel. */
+#sucursales .branches-map{width:100%;overflow:hidden;border:1px solid #e5c68b;border-radius:16px;background:#fff6dd}
+#sucursales .branches-map iframe{display:block;width:100%;height:500px;border:0}
+#sucursales .branch-access{max-width:none;margin:20px 0 0;text-align:center}
+@media(max-width:850px){#sucursales .branches-map iframe{height:400px}}
+@media(max-width:520px){#sucursales .branches-map{border-radius:12px}#sucursales .branches-map iframe{height:360px}#sucursales .branch-access .button{font-size:15px}}
