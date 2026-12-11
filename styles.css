@@ -560,3 +560,6 @@ button,.button,[role="button"],summary{box-shadow:none}
  #supermercado .offer-group .product-photo>img[src$="f1eb590183f4cf1b.webp"]{--image-width:91.00%;--image-height-ratio:2.0160;--image-offset-x:0.00%;--image-offset-y:2.49%}
  #supermercado .offer-group .product-photo>img[src$="f7cbf5f407e6cb3e.webp"]{--image-width:91.13%;--image-height-ratio:1.3000;--image-offset-x:0.07%;--image-offset-y:-0.10%}
 }
+
+/* Precios de Fiestas: misma Barlow ExtraBold en fichas y detalles. */
+.product-price,.dated-offer-price,.inline-offer-price{font-family:"Barlow Fiestas",Barlow,sans-serif;font-weight:800}
