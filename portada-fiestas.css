@@ -31,9 +31,10 @@ body:has(.fiestas-hero:not([hidden]))>.header .nav-toggle span{background:#54101
 .hero-cut img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 8px #3e160a33)}
 .hero-breads{aspect-ratio:1.45}
 .hero-rings{position:absolute;inset:-2% 0 -8%;background:repeating-radial-gradient(circle at center,transparent 0 20px,#d88e3240 21px 22px,transparent 23px 24px);border-radius:50%;mask-image:radial-gradient(#000 38%,transparent 70%);}
-.hero-cremona{width:42%;height:74%;left:1%;bottom:10%;transform:rotate(-8deg)}
-.hero-aceite{width:44%;height:69%;right:0;bottom:9%;transform:rotate(8deg)}
-.hero-salvado{width:65%;height:90%;left:21%;bottom:4%}
+.hero-pan-matero{width:29%;height:91%;left:0;bottom:9%}
+.hero-pan-miga{width:30%;height:79%;right:0;bottom:9%}
+.hero-pan-frutas{width:50%;height:84%;left:25%;bottom:9%}
+.hero-breads .hero-cut img{object-position:center bottom}
 .hero-cordero{inset:0 -1% 0 -1%}
 .hero-poster{display:grid;place-items:center}
 .hero-poster img{display:block;width:auto;height:clamp(275px,29vw,420px);max-width:87%;object-fit:contain;border-radius:8px;filter:drop-shadow(0 9px 18px #30060880)}
