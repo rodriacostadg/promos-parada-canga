@@ -448,7 +448,10 @@ button,.button,[role="button"],summary{box-shadow:none}
 @media(min-width:1050px){#supermercado .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){#supermercado .offer-group .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-#supermercado .product-unit{display:block;min-height:2.1em;margin:7px 0 0;font-size:clamp(10px,1.2vw,13px)}
+/* Match the space under each price, including cards without a unit note. */
+#supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{content:""}
+#supermercado .product-unit,
+#supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{display:block;flex:none;min-height:2.5em;margin:7px 0 0;font-size:clamp(10px,1.2vw,13px)}
 #supermercado .product-open [aria-hidden="true"]{display:none}
 /* Category tiles: equal widths and heights, including the centered fifth tile. */
 #supermercado .offer-nav{
@@ -522,7 +525,8 @@ button,.button,[role="button"],summary{box-shadow:none}
  #supermercado .offer-group .product-price .currency{
   flex:none;font-size:clamp(13px,3.5vw,17px);font-size:clamp(12px,13cqi,16px);align-self:baseline;margin:0;
  }
- #supermercado .offer-group .product-unit{font-size:13px;line-height:1.22;min-height:3.66em;margin:6px 0 0;text-wrap:pretty}
+ #supermercado .offer-group .product-unit,
+ #supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{font-size:13px;line-height:1.22;min-height:3.66em;margin:6px 0 0;text-wrap:pretty}
  #supermercado .offer-group .offer-consult{align-content:end}
  #supermercado .offer-group .product-open{padding:0 8px 12px;font-size:14px}
 }
