@@ -37,6 +37,8 @@
   }, {once: true});
 })();
 </script>
+<link rel="stylesheet" href="portada-fiestas.css?v=1">
+<script src="portada-fiestas.js?v=1" defer></script>
 </head>
 <body id="inicio">
 <header class="header">
@@ -59,8 +61,78 @@
     </nav>
   </div>
 </header>
+<section id="portada-fiestas" class="fiestas-hero" aria-label="Destacados de Fiestas" aria-roledescription="carrusel" hidden>
+  <div class="hero-stage" id="fiestas-slides">
+    <article class="hero-slide hero-pan" id="fiestas-pan" data-label="Panadería de Fiestas" data-season="ofertas-panificados-fin-de-ano" aria-roledescription="diapositiva" hidden>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag">Viví tus Fiestas</p>
+          <h2>Panadería<br>de Fiestas</h2>
+          <p class="hero-description">Pan de salvado, Mini Cremona y pan de aceite.</p>
+          <p class="hero-date">Ofertas del 11 al 31 de diciembre</p>
+          <a class="hero-cta" href="#rubro-2" data-hero-open="pan">Ver ofertas <span class="hero-sr">de Panadería</span><span aria-hidden="true">›</span></a>
+        </div>
+        <div class="hero-art hero-breads" aria-hidden="true">
+          <div class="hero-rings"></div>
+          <div class="hero-cut hero-aceite"><img src="assets/ofertas/bdbeeb8923124a18.webp" alt="" decoding="async"></div>
+          <div class="hero-cut hero-cremona"><img src="assets/ofertas/e051427ae7002480.webp" alt="" decoding="async"></div>
+          <div class="hero-cut hero-salvado"><img src="assets/ofertas/892644b232cdfb9a.webp" alt="" decoding="async" fetchpriority="high"></div>
+        </div>
+      </div>
+    </article>
+    <article class="hero-slide hero-carne" id="fiestas-carne" data-label="Carnicería de Fiestas" data-season="catalogo-ofertas-fiestas" aria-roledescription="diapositiva" hidden>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag">Viví tus Fiestas</p>
+          <h2>Carnicería<br>de Fiestas</h2>
+          <p class="hero-description">Cordero y lechón para tu mesa.</p>
+          <p class="hero-date">Consultá disponibilidad en tu sucursal.</p>
+          <a class="hero-cta" href="#rubro-3" data-hero-open="carne">Ver ofertas <span class="hero-sr">de Carnicería</span><span aria-hidden="true">›</span></a>
+        </div>
+        <div class="hero-art hero-meat" aria-hidden="true">
+          <div class="hero-cut hero-cordero"><img src="assets/ofertas/f7cbf5f407e6cb3e.webp" alt="" decoding="async"></div>
+        </div>
+      </div>
+    </article>
+    <article class="hero-slide hero-sorteo" id="fiestas-sorteo" data-label="Súper Sorteo de Fin de Año" data-season="catalogo-ofertas-fiestas" aria-roledescription="diapositiva" hidden>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-tag">Viví tus Fiestas</p>
+          <h2>Súper Sorteo<br>de Fin de Año</h2>
+          <p class="hero-description">Depositá tu ticket y participá.</p>
+          <p class="hero-date">En todas nuestras sucursales y puntos de venta.</p>
+          <a class="hero-cta" href="#sorteo" data-hero-open="sorteo">Cómo participar <span aria-hidden="true">›</span></a>
+        </div>
+        <div class="hero-art hero-poster" aria-hidden="true"><img src="assets/sorteos/super-sorteo-fin-de-ano.jpg" width="1448" height="2048" alt="" loading="lazy" decoding="async"></div>
+      </div>
+    </article>
+  </div>
+  <div class="hero-controls">
+    <button class="hero-arrow hero-prev" type="button" aria-label="Placa anterior" aria-controls="fiestas-slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
+    <button class="hero-arrow hero-next" type="button" aria-label="Placa siguiente" aria-controls="fiestas-slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></button>
+    <div class="hero-dots" role="group" aria-label="Elegí una placa">
+      <button type="button" aria-label="Ir a Panadería de Fiestas" aria-controls="fiestas-pan"></button>
+      <button type="button" aria-label="Ir a Carnicería de Fiestas" aria-controls="fiestas-carne"></button>
+      <button type="button" aria-label="Ir al Súper Sorteo" aria-controls="fiestas-sorteo"></button>
+    </div>
+    <button class="hero-play" type="button" aria-controls="fiestas-slides"><span class="hero-play-icon" aria-hidden="true"></span><span data-hero-play-label>Pausar</span></button>
+  </div>
+  <span class="hero-sr" aria-live="polite" data-hero-status></span>
+</section>
+<dialog class="hero-dialog" id="detalle-portada" aria-labelledby="hero-detail-title">
+  <div class="hero-sheet">
+    <span class="hero-grab" aria-hidden="true"></span>
+    <button type="button" class="hero-close" aria-label="Cerrar detalle" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <p class="hero-detail-tag"></p>
+    <h2 id="hero-detail-title"></h2>
+    <p class="hero-detail-note"></p>
+    <div class="hero-detail-list"></div>
+    <a class="hero-detail-link" href="#supermercado"></a>
+    <p class="hero-detail-foot">Consultá disponibilidad en tu sucursal.</p>
+  </div>
+</dialog>
 <main class="page">
-  <section class="banner" aria-label="Viví tus Fiestas junto a nosotros">
+  <section class="banner" id="portada-original" aria-label="Viví tus Fiestas junto a nosotros">
     <img class="offer-title" src="assets/titulo-fiestas.webp" width="1100" height="825" alt="Viví tus Fiestas junto a nosotros" fetchpriority="high">
     <p class="campaign">En Parada Canga vas a encontrar todo para compartir en estas fiestas.</p>
     <a class="button button-gold" href="#carniceria">Descubrí nuestras propuestas</a>
