@@ -12,19 +12,19 @@ body:has(.fiestas-hero:not([hidden]))>.header .nav-toggle span{background:#54101
 .hero-stage{position:relative;overflow:hidden}
 .hero-slide{--hero-ink:#ffe057;--hero-text:#fffdf6;--hero-badge:#ffe057;--hero-badge-text:#52111a;--hero-tile:#650e1c;--hero-art:url("assets/titulos/rojo-rectangular.png");--hero-bg:linear-gradient(#a71b16 0%,#5d0f1e 100%);position:relative;isolation:isolate;background:var(--hero-bg);color:var(--hero-text);cursor:pointer}
 .hero-slide::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-art) center top/100% auto no-repeat;opacity:.8;pointer-events:none}
-.hero-slide.hero-pan{--hero-ink:#9d110c;--hero-text:#3e0b12;--hero-badge:#5e0f16;--hero-badge-text:#ffe057;--hero-tile:#fff6cd;--hero-art:url("assets/titulos/amarillo-rectangular.png");--hero-bg:linear-gradient(#ffdb59,#fff0c7)}
+.hero-slide:is(.hero-pan,.hero-canastas){--hero-ink:#9d110c;--hero-text:#3e0b12;--hero-badge:#5e0f16;--hero-badge-text:#ffe057;--hero-tile:#fff6cd;--hero-art:url("assets/titulos/amarillo-rectangular.png");--hero-bg:linear-gradient(#ffdb59,#fff0c7)}
 .hero-slide.is-outgoing{position:absolute;inset:0;width:100%;pointer-events:none}
 .hero-inner{width:min(100%,1360px);min-height:clamp(460px,37vw,560px);margin-inline:auto;padding:clamp(27px,4vw,62px) clamp(69px,7.7vw,110px) 75px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(8px,2.5vw,36px)}
 .hero-copy{min-width:0}
 .hero-copy h2{font:800 clamp(44px,6.2vw,86px)/.94 "Barlow Fiestas",Barlow,sans-serif;letter-spacing:-.017em;margin:18px 0 22px;color:var(--hero-ink);text-transform:uppercase}
-.hero-tag,.hero-detail-tag{display:inline-block;border-radius:999px;margin:0;padding:.48em .96em;background:var(--hero-badge);color:var(--hero-badge-text);font:800 clamp(13px,1.45vw,18px)/1.18 "Barlow Fiestas",Barlow,sans-serif;text-transform:uppercase}
+.hero-tag{display:inline-block;border-radius:999px;margin:0;padding:.48em .96em;background:var(--hero-badge);color:var(--hero-badge-text);font:800 clamp(13px,1.45vw,18px)/1.18 "Barlow Fiestas",Barlow,sans-serif;text-transform:uppercase}
 .hero-description{margin:0 0 5px;font-size:clamp(16px,2.05vw,27px);font-weight:700;line-height:1.3}
 .hero-date{margin:0;font-size:clamp(15px,1.65vw,21px);line-height:1.32}
-.hero-cta,.hero-detail-link{display:inline-flex;align-items:center;justify-content:center;gap:.58em;min-height:50px;border-radius:999px;padding:7px 23px;border:1px solid transparent;background:var(--hero-ink);color:#52111a;text-decoration:none;font:700 clamp(17px,1.8vw,23px)/1.18 Barlow,sans-serif;white-space:nowrap}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:.58em;min-height:50px;border-radius:999px;padding:7px 23px;border:1px solid transparent;background:var(--hero-ink);color:#52111a;text-decoration:none;font:700 clamp(17px,1.8vw,23px)/1.18 Barlow,sans-serif;white-space:nowrap}
 .hero-cta{margin-top:24px}
 .hero-cta::after{content:"";position:absolute;inset:0;z-index:1}
-.hero-pan .hero-cta,.hero-detail-link{background:#9d110c;color:#fff}
-.hero-cta:hover,.hero-detail-link:hover{text-decoration:underline;text-underline-offset:.16em}
+.hero-slide:is(.hero-pan,.hero-canastas) .hero-cta{background:#9d110c;color:#fff}
+.hero-cta:hover{text-decoration:underline;text-underline-offset:.16em}
 .hero-cta:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .hero-art{position:relative;min-width:0;width:100%;height:100%;min-height:320px;pointer-events:none}
 .hero-cut{position:absolute;display:grid;place-items:center}
@@ -38,63 +38,50 @@ body:has(.fiestas-hero:not([hidden]))>.header .nav-toggle span{background:#54101
 .hero-poster{display:grid;place-items:center}
 .hero-poster img{display:block;width:auto;height:clamp(275px,29vw,420px);max-width:87%;object-fit:contain;border-radius:8px;filter:drop-shadow(0 9px 18px #30060880)}
 .hero-controls{position:absolute;inset:0;z-index:3;pointer-events:none}
-.hero-controls button,.hero-close{pointer-events:auto;appearance:none;cursor:pointer}
-.hero-arrow,.hero-close{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #e6b648;background:#610e1d;color:#fff;box-shadow:none}
+.hero-controls button{pointer-events:auto;appearance:none;cursor:pointer}
+.hero-arrow{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #e6b648;background:#610e1d;color:#fff;box-shadow:none}
 .hero-arrow{position:absolute;top:50%;transform:translateY(-50%)}
 .hero-prev{left:clamp(13px,2vw,34px)}.hero-next{right:clamp(13px,2vw,34px)}
-.hero-arrow svg,.hero-close svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.fiestas-hero[data-theme="pan"] .hero-arrow{background:#fff6cd;color:#9d110c;border-color:#bf852d}
+.hero-arrow svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fiestas-hero:is([data-theme="pan"],[data-theme="canastas"]) .hero-arrow{background:#fff6cd;color:#9d110c;border-color:#bf852d}
 .hero-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center}
 .hero-dots button{display:grid;place-items:center;width:30px;height:44px;background:transparent;border:0;padding:0}
 .hero-dots button::before{content:"";display:block;width:10px;height:10px;border-radius:999px;background:#debda5aa}
 .hero-dots button[aria-current="true"]::before{width:22px;background:#ffe057}
-.fiestas-hero[data-theme="pan"] .hero-dots button::before{background:#9b642b70}
-.fiestas-hero[data-theme="pan"] .hero-dots button[aria-current="true"]::before{background:#9d110c}
+.fiestas-hero:is([data-theme="pan"],[data-theme="canastas"]) .hero-dots button::before{background:#9b642b70}
+.fiestas-hero:is([data-theme="pan"],[data-theme="canastas"]) .hero-dots button[aria-current="true"]::before{background:#9d110c}
 .hero-play{position:absolute;right:clamp(13px,2.4vw,38px);bottom:10px;display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px;border-radius:999px;border:1px solid #e8c18a;background:#fff6de;color:#5e0f16;font:700 16px/1 Barlow,sans-serif}
 .hero-play-icon{display:block;width:10px;height:12px;border-inline:3px solid currentColor}
 .hero-play.is-paused .hero-play-icon{width:0;height:0;border:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor}
-.hero-arrow:focus-visible,.hero-dots button:focus-visible,.hero-play:focus-visible,.hero-close:focus-visible,.hero-detail-link:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #8a170f}
+.hero-arrow:focus-visible,.hero-dots button:focus-visible,.hero-play:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #8a170f}
 .hero-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body:has(.hero-dialog[open]){overflow:hidden}
-.hero-dialog{width:min(566px,calc(100% - 38px));max-width:none;max-height:calc(100dvh - 36px);padding:0;border:1px solid #e1ae49;border-radius:26px;background:#fff8e7;color:#3e0b12;overscroll-behavior:contain}
-.hero-dialog::backdrop{background:#2b090db0}
-.hero-sheet{position:relative;padding:26px 26px 24px}
-.hero-close{position:absolute;top:17px;right:18px;background:#fffdf6;color:#5e0f16;border-color:#d2a144}
-.hero-grab{display:none}
-.hero-detail-tag{--hero-badge:#f4e1c2;--hero-badge-text:#5e0f16;font-size:14px;margin-right:54px}
-#hero-detail-title{font:800 clamp(29px,4.4vw,43px)/1.04 "Barlow Fiestas",Barlow,sans-serif;text-transform:none;margin:11px 0 7px;color:#9d110c}
-.hero-detail-note,.hero-detail-foot{margin:0;color:#704b3c;font-size:16px;line-height:1.38}
-.hero-detail-list{display:grid;gap:12px;margin:20px 0 24px}
-.hero-detail-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 11px;min-height:78px;border:1px solid #e7cc9c;border-radius:13px;background:#fffdf6}
-.hero-detail-row img{width:64px;height:59px;object-fit:contain;display:block}
-.hero-detail-row div{line-height:1.22;min-width:0}
-.hero-detail-row strong{font-size:19px;color:#9d110c}
-.hero-detail-row small{display:block;font-size:14px;color:#704b3c;margin-top:3px}
-.hero-detail-row .hero-detail-price{font:800 clamp(20px,5vw,27px)/1 "Barlow Fiestas",Barlow,sans-serif;white-space:nowrap}
-.hero-detail-link{display:flex;min-height:48px;width:100%;font-size:clamp(15px,3.7vw,19px);margin-bottom:12px;text-align:center;white-space:normal}
-.hero-detail-rules{margin:0;padding-left:1.2em;font-size:17px;line-height:1.5}
-.hero-detail-poster{max-width:100%;width:auto;max-height:min(360px,45dvh);display:block;justify-self:center;border-radius:7px}
 @media(max-width:760px){
  .hero-slide::before{background-size:auto min(230px,58vw)}
  .hero-inner{min-height:0;padding:29px clamp(25px,7.75vw,40px) 78px;grid-template-columns:minmax(0,1fr);max-width:520px;gap:0}
  .hero-copy{display:contents}
  .hero-tag{grid-row:1;justify-self:start}
  .hero-copy h2{grid-row:2;font-size:clamp(35px,12.2vw,58px);margin:15px 0 13px}
- .hero-description{display:none}
- .hero-date{grid-row:3;font-size:clamp(16px,4.75vw,20px)}
- .hero-art{grid-row:4;height:clamp(225px,61vw,316px);min-height:0;aspect-ratio:auto;margin-top:9px}
+ .hero-description{grid-row:3;font-size:clamp(16px,4.9vw,21px);min-height:2.5em;margin:0}
+ .hero-date{grid-row:4;font-size:clamp(14px,4.1vw,17px);min-height:1.32em}
+ .hero-art{grid-row:5;height:clamp(225px,61vw,316px);min-height:0;aspect-ratio:auto;margin-top:9px}
  .hero-rings{display:none}
  .hero-breads{width:calc(100% + 9px);margin-inline:-4.5px}
  .hero-poster img{height:98%;max-width:84%}
- .hero-cta{grid-row:5;justify-self:start;margin-top:12px}
+ .hero-cta{grid-row:6;justify-self:start;margin-top:12px}
  .hero-arrow{top:59%;width:36px;height:36px}
  .hero-arrow svg{width:19px;height:19px}
  .hero-prev{left:7px}.hero-next{right:7px}
  .hero-play{font-size:14px;gap:6px;padding-inline:9px}
- .hero-dialog{width:100%;margin:auto 0 0;max-height:calc(100dvh - 30px);border-radius:25px 25px 0 0}
- .hero-sheet{padding:19px clamp(14px,5.3vw,24px) max(20px,env(safe-area-inset-bottom))}
- .hero-grab{display:block;width:44px;height:5px;margin:0 auto 13px;background:#cbb193;border-radius:20px}
- .hero-detail-row{grid-template-columns:52px minmax(0,1fr) auto;gap:8px;padding-inline:8px}
- .hero-detail-row img{width:52px;height:54px}
- .hero-detail-row strong{font-size:clamp(16px,4.65vw,19px)}
+}
+
+/* Usar solo las placas oficiales de ambas canastas y fotos del menú publicado. */
+.hero-pair{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,27px)}
+.hero-pair img{display:block;width:min(45%,250px);height:auto;max-height:clamp(270px,29vw,410px);object-fit:contain;border-radius:10px;filter:drop-shadow(0 8px 11px #37070b72)}
+.hero-dishes img:first-child{transform:rotate(-5deg) translateY(10px)}
+.hero-dishes img:last-child{transform:rotate(5deg) translateY(-6px)}
+.hero-canastas h2{font-size:clamp(41px,5.9vw,81px)}
+@media(max-width:760px){
+ .hero-canastas h2{font-size:clamp(35px,11.6vw,56px)}
+ .hero-dots{left:clamp(13px,6vw,38px);transform:none}
+ .hero-pair img{width:44%;max-height:96%;border-radius:7px}
 }

@@ -1,8 +1,7 @@
 (() => {
   const root = document.querySelector('.fiestas-hero');
   const original = document.querySelector('#portada-original');
-  const dialog = document.querySelector('#detalle-portada');
-  if (!root || !original || typeof dialog?.showModal !== 'function') return;
+  if (!root || !original) return;
   const stage = root.querySelector('.hero-stage');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const all = [...stage.querySelectorAll('.hero-slide')];
@@ -18,12 +17,10 @@
   const play = root.querySelector('.hero-play');
   const playLabel = play.querySelector('[data-hero-play-label]');
   const announcement = root.querySelector('[data-hero-status]');
-  const close = dialog.querySelector('.hero-close');
-  const detailLink = dialog.querySelector('.hero-detail-link');
-  let i = 0, timer, paused = reduced.matches, hovering = false, touch, blockedUntil = 0, opener, transition = [];
+  let i = 0, timer, paused = reduced.matches, hovering = false, inView = true, touch, blockedUntil = 0, transition = [];
   const mark = () => {
     const slide = slides[i];
-    root.dataset.theme = slide.querySelector('.hero-cta').dataset.heroOpen;
+    root.dataset.theme = slide.querySelector('.hero-cta').dataset.heroKey;
     for (const dot of dots) dot.setAttribute('aria-current', String(dot.getAttribute('aria-controls') === slide.id));
   };
   const setPaused = () => {
@@ -42,7 +39,7 @@
   };
   function schedule() {
     clearTimeout(timer);
-    if (slides.length < 2 || paused || hovering || document.hidden || dialog.open || root.querySelector(':focus-visible')) return;
+    if (slides.length < 2 || paused || hovering || document.hidden || !inView || root.querySelector(':focus-visible')) return;
     timer = setTimeout(() => show(i + 1, 1), 6500);
   }
   function show(n, direction, announce = false) {
@@ -70,69 +67,6 @@
     }
     schedule();
   }
-  function offerRows(type, list) {
-    const group = document.getElementById(type === 'pan' ? 'rubro-2' : 'rubro-3');
-    const cards = [...(group?.querySelectorAll('.product-card') ?? [])];
-    const names = type === 'pan' ? ['Pan de salvado','Mini Cremona','Pan de aceite'] : ['Cordero','Lechón'];
-    for (const name of names) {
-      const card = cards.find(c => c.querySelector('h3')?.textContent.trim() === name);
-      const price = card?.querySelector('.product-price:not([hidden]) .amount')?.textContent.trim();
-      if (!card || !price) continue;
-      const photo = card.querySelector('.product-photo img');
-      const row = document.createElement('div');
-      row.className = 'hero-detail-row';
-      const img = document.createElement('img');
-      img.src = photo?.getAttribute('src') ?? '';
-      img.alt = '';
-      img.decoding = 'async';
-      const description = document.createElement('div');
-      const title = document.createElement('strong');
-      title.textContent = name;
-      const units = document.createElement('small');
-      units.textContent = card.querySelector('.product-presentation')?.textContent.trim() ?? '';
-      description.append(title, units);
-      const amount = document.createElement('strong');
-      amount.className = 'hero-detail-price';
-      amount.textContent = '$' + price;
-      row.append(img, description, amount);
-      list.append(row);
-    }
-  }
-  function openDetail(type, control) {
-    opener = control;
-    const list = dialog.querySelector('.hero-detail-list');
-    const isDraw = type === 'sorteo';
-    const sectionTitle = type === 'pan' ? 'Panadería' : type === 'carne' ? 'Carnicería' : 'Sorteo';
-    dialog.querySelector('.hero-detail-tag').textContent = sectionTitle;
-    dialog.querySelector('#hero-detail-title').textContent = slides[i].dataset.label;
-    dialog.querySelector('.hero-detail-note').textContent = type === 'pan' ? 'Ofertas del 11 al 31 de diciembre' : type === 'carne' ? 'Cordero y lechón para tu mesa.' : 'Participá en todas nuestras sucursales y puntos de venta.';
-    dialog.querySelector('.hero-detail-foot').hidden = isDraw;
-    list.replaceChildren();
-    if (isDraw) {
-      const source = document.querySelector('#sorteo img');
-      if (source) {
-        const poster = source.cloneNode(false);
-        poster.removeAttribute('style');
-        poster.loading = 'eager';
-        poster.className = 'hero-detail-poster';
-        list.append(poster);
-      }
-      const rules = document.createElement('ul');
-      rules.className = 'hero-detail-rules';
-      for (const rule of ['Dejá tus datos en el ticket de compra y depositalo en la urna.', 'Participás sin mínimo de compra.', 'La fecha se anuncia en nuestras redes.']) {
-        const li = document.createElement('li');
-        li.textContent = rule;
-        rules.append(li);
-      }
-      list.append(rules);
-    } else offerRows(type, list);
-    const groupId = type === 'pan' ? 'rubro-2' : 'rubro-3';
-    detailLink.href = isDraw ? '#sorteo' : '#' + groupId;
-    detailLink.dataset.heroGroup = isDraw ? '' : groupId;
-    detailLink.textContent = isDraw ? 'Ver el afiche del sorteo ›' : `Ver todas las ofertas de ${sectionTitle} ›`;
-    clearTimeout(timer);
-    dialog.showModal();
-  }
   for (const dot of dots) {
     const target = slides.findIndex(slide => slide.id === dot.getAttribute('aria-controls'));
     dot.hidden = target < 0 || slides.length < 2;
@@ -144,26 +78,7 @@
   arrows[1].addEventListener('click', () => show(i + 1, 1, true));
   play.addEventListener('click', () => { paused = !paused; setPaused(); schedule(); });
   stage.addEventListener('click', event => {
-    const link = event.target.closest('.hero-cta');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    if (Date.now() >= blockedUntil) openDetail(link.dataset.heroOpen, link);
-  });
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => {
-    if (opener && !dialog.dataset.followedLink) opener.focus({preventScroll:true});
-    delete dialog.dataset.followedLink;
-    schedule();
-  });
-  detailLink.addEventListener('click', () => {
-    const id = detailLink.dataset.heroGroup;
-    if (id) {
-      const filter = document.querySelector(`.offer-nav button[aria-controls="${id}"]`);
-      if (filter && filter.getAttribute('aria-pressed') !== 'true') filter.click();
-    }
-    dialog.dataset.followedLink = 'true';
-    dialog.close();
+    if (event.target.closest('.hero-cta') && Date.now() < blockedUntil) event.preventDefault();
   });
   root.addEventListener('keydown', event => {
     if (slides.length < 2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
@@ -200,5 +115,11 @@
   setPaused();
   root.hidden = false;
   original.hidden = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }, {threshold:.1}).observe(root);
+  }
   schedule();
 })();
