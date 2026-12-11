@@ -425,8 +425,17 @@ button,.button,[role="button"],summary{box-shadow:none}
 /* Ofertas de Fiestas: catálogo y filtros por rubro. */
 #supermercado .offer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
 #supermercado .offer-nav button{padding:.3rem .7rem;border:1px solid #d9a72b;border-radius:50px;background:#fffdf6;color:#7e1c13;font-size:14px;font-weight:700}
-#supermercado .offer-group{margin:0 0 1.8rem;scroll-margin-top:25px}
-#supermercado .offer-group h3.offer-group-title{font-size:clamp(23px,4vw,32px);margin:0 0 .5rem;color:#80203a}
+/* Una grilla continua; las agrupaciones siguen sirviendo a filtros y galerías. */
+#supermercado .offers-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#supermercado .offer-group:not([hidden]),#supermercado .offer-group .product-grid{display:contents}
+#supermercado .offer-group-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+#supermercado .offer-category{display:table;align-self:flex-start;width:max-content;max-width:100%;margin:0 0 6px -6px;padding:4px 9px;border-radius:999px;background:var(--gold);color:var(--ink);font:800 clamp(13px,1.48vw,18px)/1.1 "Barlow Fiestas",Barlow,sans-serif;text-transform:uppercase}
+@media(min-width:1050px){#supermercado .offers-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:850px){#supermercado .offers-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){
+ #supermercado .offers-product-grid{gap:10px}
+ #supermercado .offer-category{margin-left:0;padding:4px 6px;font-size:clamp(11px,3.1vw,14px)}
+}
 #supermercado .offer-group .product-card h3{min-height:2.28em;line-height:1.14;overflow-wrap:anywhere}
 #supermercado .offer-group .product-photo{background:radial-gradient(ellipse at 50% 80%,#fffae4 0,transparent 68%)}
 #supermercado .offer-group .product-photo>img{max-height:100%;max-width:100%;object-fit:contain}
