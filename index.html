@@ -714,8 +714,10 @@
     const concealed = new Set(eligible.slice(showing));
     allCards.forEach(card => { card.hidden = concealed.has(card); });
     moreWrap.hidden = showing >= eligible.length;
-    const amount = showing < eligible.length ? showing + " de " + eligible.length : eligible.length;
-    count.textContent = amount + (eligible.length === 1 ? " producto" : " productos") + " · " + (selected === null ? "Todos los rubros" : buttons[selected].textContent);
+    const category = selected === null ? "Todos los rubros" : buttons[selected].textContent;
+    count.textContent = mobileOffers.matches
+      ? "Mostrando " + showing + (showing === 1 ? " oferta" : " ofertas") + " de " + eligible.length + " · " + category
+      : eligible.length + (eligible.length === 1 ? " producto" : " productos") + " · " + category;
   };
   moreButton.addEventListener("click", event => {
     const firstNew = activeCards()[limit];
