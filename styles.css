@@ -41,7 +41,7 @@ h2{font-size:40px;line-height:1.12;letter-spacing:-.7px;margin:0;font-weight:700
 .product-info{flex:1}
 .product-brand{font-size:11px;letter-spacing:1.3px;font-weight:700;color:#997329;margin:5px 0 8px}
 .product-card h3{font-size:25px;line-height:1.1;color:#9d110c;font-weight:700;margin:0 0 9px;min-height:55px}
-.product-presentation{font-size:16px;color:#725b4f;margin:0 0 22px}
+.product-presentation{font-size:17.6px;font-weight:700;color:#725b4f;margin:0 0 22px}
 .product-price{display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;border-radius:15px;background:linear-gradient(150deg,#b4210f,#850b03);color:#fff000;padding:12px 7px;line-height:1;font-weight:700}
 .product-price .currency{font-size:30px;align-self:center;margin-right:2px}
 .product-price .amount{font-size:48px;letter-spacing:-1.5px}
@@ -113,12 +113,12 @@ body.detail-open{overflow:hidden}
 .detail-content{position:relative;padding:52px 32px 28px;display:flex;flex-direction:column;min-width:0}
 .detail-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid #eadbc2;border-radius:10px;background:#fff8eb;color:#9d110c;font:28px/1 Arial;cursor:pointer}
 .detail-content h2{font-size:32px;text-transform:none;letter-spacing:-.5px;line-height:1.15;margin:7px 0 14px}
-.detail-presentation{margin:0 0 23px;color:#80624c;font-size:17px}
+.detail-presentation{margin:0 0 23px;color:#80624c;font-size:18.7px;font-weight:700}
 .detail-price .product-price{justify-content:flex-start;background:none;color:#9d110c;padding:0;white-space:normal}
 .detail-price .product-price .amount{font-size:47px}
 .detail-price .product-price .currency{font-size:35px}
 .detail-price .product-price .cents{font-size:24px}
-.detail-unit{font-size:13px;color:#836148;margin:12px 0 22px}
+.detail-unit{font-size:14.3px;font-weight:700;color:#836148;margin:12px 0 22px}
 .detail-description{border-top:1px solid #e7dac0;padding-top:17px;color:#77563d;font-size:16px}
 .detail-description>p{margin:0 0 10px}
 .detail-description ul{padding-left:20px;margin:10px 0 18px;font-size:15px}
@@ -443,7 +443,7 @@ button,.button,[role="button"],summary{box-shadow:none}
 #supermercado .photo-pending svg{width:32px;height:30px;stroke:currentColor;fill:none;opacity:.55}
 #supermercado .offer-datum{display:inline-block;background:#f9efdc;border-radius:6px;color:#88652b;font-size:11px;padding:.16rem .35rem;margin-bottom:.25rem;font-weight:700}
 #supermercado .product-card .product-price{margin-top:auto}
-#supermercado .product-unit{line-height:1.25}
+#supermercado .product-unit{line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 #supermercado .offer-group .product-card:has(.offer-datum) .product-price{opacity:.82}
 @media(min-width:1050px){#supermercado .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){#supermercado .offer-group .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -451,7 +451,7 @@ button,.button,[role="button"],summary{box-shadow:none}
 /* Match the space under each price, including cards without a unit note. */
 #supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{content:""}
 #supermercado .product-unit,
-#supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{display:block;flex:none;min-height:2.5em;margin:7px 0 0;font-size:clamp(10px,1.2vw,13px)}
+#supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{display:block;flex:none;min-height:2.5em;margin:7px 0 0;font-size:clamp(11px,1.32vw,14.3px)}
 #supermercado .product-open [aria-hidden="true"]{display:none}
 /* Category tiles: equal widths and heights, including the centered fifth tile. */
 #supermercado .offer-nav{
@@ -505,7 +505,7 @@ button,.button,[role="button"],summary{box-shadow:none}
   font-size:clamp(16px,4.35vw,20px);line-height:1.16;min-height:0;margin:0 0 5px;
   overflow-wrap:break-word;word-break:normal;hyphens:auto;
  }
- #supermercado .offer-group .product-presentation{font-size:14px;line-height:1.25;color:#694631;margin:0 0 6px}
+ #supermercado .offer-group .product-presentation{font-size:15.4px;line-height:1.25;color:#694631;margin:0 0 6px}
  #supermercado .offer-group .offer-photo-ref{order:1;font-size:12px;line-height:1.25;margin:0 0 7px}
  #supermercado .offer-group .product-price{
   flex:none;inline-size:100%;max-inline-size:100%;min-inline-size:0;min-block-size:39px;
@@ -520,7 +520,7 @@ button,.button,[role="button"],summary{box-shadow:none}
   flex:none;font-size:clamp(13px,3.5vw,17px);font-size:clamp(12px,13cqi,16px);align-self:baseline;margin:0;
  }
  #supermercado .offer-group .product-unit,
- #supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{font-size:13px;line-height:1.22;min-height:3.66em;margin:6px 0 0;text-wrap:pretty}
+ #supermercado :where(.offer-group .product-card:has(> .product-price:not([hidden])):not(:has(> .product-unit:not([hidden]))))::after{font-size:14.3px;line-height:1.22;min-height:3.66em;margin:6px 0 0;text-wrap:pretty}
  #supermercado .offer-group .offer-consult{align-content:end}
  #supermercado .offer-group .product-open{padding:0 8px 12px;font-size:14px}
 }
