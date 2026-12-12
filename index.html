@@ -69,7 +69,9 @@
 #supermercado .product-card[hidden],#supermercado .offers-pagination[hidden]{display:none!important}
 #supermercado .offers-pagination{display:none}
 @media(max-width:850px){
- #supermercado .offers-pagination:not([hidden]){display:flex;justify-content:center;margin:22px 0 0}
+ #supermercado .offers-pagination:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px 0 0}
+ #supermercado .offers-page-count{margin:0;color:#806346;font-size:13px;text-align:center}
+ #supermercado .offer-filter-status,#supermercado .offer-filter-tools:has(.offer-filter-reset[hidden]){display:none}
  #supermercado .offers-more,#rotiseria .menu-more{min-width:160px;min-height:46px;padding:12px 28px;border:1px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;font:700 17px/1.2 Barlow,sans-serif;cursor:pointer}
  #supermercado .offers-more:hover,#rotiseria .menu-more:hover{background:#790b06}
  #supermercado .offers-more:focus-visible,#rotiseria .menu-more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -390,7 +392,7 @@
     <div class="product-price" aria-label="11900 pesos"><span class="currency">$</span><span class="amount">11.900</span></div><p class="product-unit">Por unidad</p>
   </article></div></div>
       </div>
-      <div class="offers-pagination" hidden><button type="button" class="offers-more" aria-controls="ofertas-productos">Ver más</button></div>
+      <div class="offers-pagination" hidden><p class="offers-page-count" role="status" aria-live="polite"></p><button type="button" class="offers-more" aria-controls="ofertas-productos">Ver más</button></div>
     </div>
     <div class="placeholder" id="ofertas-semanales-reserva"><span>Ofertas de Fiestas</span><p>Acá vas a encontrar los productos, precios y vigencias confirmados.</p></div>
   </section>
@@ -701,6 +703,7 @@
   const offerHash = hash => hash === '#supermercado' || indexOf(hash) >= 0;
   const moreWrap = list.querySelector(".offers-pagination");
   const moreButton = moreWrap.querySelector(".offers-more");
+  const pageCount = moreWrap.querySelector(".offers-page-count");
   const mobileOffers = matchMedia("(max-width:850px)");
   const batch = 6;
   const productGrid = list.querySelector(".offers-product-grid");
@@ -715,9 +718,8 @@
     allCards.forEach(card => { card.hidden = concealed.has(card); });
     moreWrap.hidden = showing >= eligible.length;
     const category = selected === null ? "Todos los rubros" : buttons[selected].textContent;
-    count.textContent = mobileOffers.matches
-      ? "Mostrando " + showing + (showing === 1 ? " oferta" : " ofertas") + " de " + eligible.length + " · " + category
-      : eligible.length + (eligible.length === 1 ? " producto" : " productos") + " · " + category;
+    count.textContent = eligible.length + (eligible.length === 1 ? " producto" : " productos") + " · " + category;
+    pageCount.textContent = "Mostrando " + showing + (showing === 1 ? " oferta" : " ofertas") + " de " + eligible.length;
   };
   moreButton.addEventListener("click", event => {
     const firstNew = activeCards()[limit];
