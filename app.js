@@ -218,7 +218,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
 
 
 (() => {
-  const grids = Array.from(document.querySelectorAll('.basket-flyers, .payment-flyers'));
+  const grids = Array.from(document.querySelectorAll('.basket-flyers, .payment-flyers, #sorteo'));
   if (!grids.length || typeof HTMLDialogElement === 'undefined' ||
       typeof HTMLDialogElement.prototype.showModal !== 'function') return;
 
@@ -230,6 +230,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
       <button type="button" class="poster-close" aria-label="Cerrar galería">×</button>
     </header>
     <div class="poster-stage"><img class="poster-expanded" alt="" draggable="false"></div>
+    <div class="poster-terms" hidden></div>
     <div class="poster-controls">
       <button type="button" class="poster-prev" aria-label="Imagen anterior">‹</button>
       <span class="poster-count" aria-live="polite" aria-atomic="true"></span>
@@ -248,6 +249,12 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
     const link = slides[current], thumb = link.querySelector('img');
     expanded.alt = thumb.alt;
     expanded.src = link.href;
+    const terms = link.closest('section').querySelector('.poster-terms-template');
+    const content = get('terms');
+    content.replaceChildren(...(terms ? [terms.content.cloneNode(true)] : []));
+    content.hidden = !terms;
+    dialog.querySelector('.poster-controls').hidden = slides.length < 2;
+    dialog.scrollTop = 0;
     count.innerHTML = '';
     count.append(document.createTextNode((current + 1) + ' de ' + slides.length));
     const description = document.createElement('span');
@@ -258,7 +265,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
 
   for (const grid of grids) {
     const links = Array.from(grid.children).filter(a => a.matches('a[href]') && a.querySelector('img'));
-    if (links.length < 2) continue;
+    if (!links.length) continue;
     const sectionTitle = grid.closest('section').querySelector('h2');
     links.forEach((link, index) => {
       link.setAttribute('aria-haspopup', 'dialog');
@@ -267,7 +274,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
             event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         slides = links; current = index; opener = link; touch = null;
-        dialog.querySelector('h2').textContent = sectionTitle.textContent;
+        dialog.querySelector('h2').textContent = sectionTitle?.textContent || grid.getAttribute('aria-label');
         show();
         dialog.showModal();
         document.body.classList.add('poster-open');
