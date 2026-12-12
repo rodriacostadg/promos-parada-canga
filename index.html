@@ -77,6 +77,15 @@
  #supermercado .offers-more:focus-visible,#rotiseria .menu-more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 }
 </style>
+<style>
+#fiestas-sorteo .hero-raffle-link{display:grid;place-items:center;width:100%;min-height:clamp(460px,39vw,560px);padding:24px clamp(60px,7vw,112px) 68px;border:0;border-radius:0;background:transparent;white-space:normal}
+#fiestas-sorteo .hero-raffle-link:focus-visible{outline:2px solid #ffe600;outline-offset:-5px}
+#fiestas-sorteo .hero-raffle-link img{display:block;width:min(100%,640px);height:auto;max-height:395px;object-fit:contain}
+@media(max-width:850px){
+ #fiestas-sorteo .hero-raffle-link{min-height:clamp(300px,93vw,410px);padding:20px clamp(46px,12.5vw,76px) 64px}
+ #fiestas-sorteo .hero-raffle-link img{max-width:470px;max-height:275px}
+}
+</style>
 </head>
 <body id="inicio">
 <header class="header">
@@ -131,16 +140,9 @@
       </div>
     </article>
     <article class="hero-slide hero-sorteo" id="fiestas-sorteo" data-label="Súper Sorteo de Fin de Año" data-season="catalogo-ofertas-fiestas" aria-roledescription="diapositiva" hidden>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="hero-tag">Viví tus Fiestas</p>
-          <h2>Súper Sorteo<br>de Fin de Año</h2>
-          <p class="hero-description">¡Que el próximo «Me lo gané» sea el tuyo!</p>
-          <p class="hero-date">Dejá tu ticket en la urna y participá.</p>
-          <a class="hero-cta" href="#sorteo" data-hero-key="sorteo">Cómo participar <span aria-hidden="true">›</span></a>
-        </div>
-        <div class="hero-art hero-poster" aria-hidden="true"><img src="assets/sorteos/super-sorteo-fin-de-ano.jpg" width="1448" height="2048" alt="" loading="lazy" decoding="async"></div>
-      </div>
+      <a class="hero-cta hero-raffle-link" href="#sorteo" data-hero-key="sorteo" aria-label="Ir a la tarjeta del Súper Sorteo de Fin de Año">
+        <img src="assets/sorteos/titulo-sorteo.png" width="726" height="446" alt="Súper Sorteo de Fin de Año" loading="lazy" decoding="async" draggable="false">
+      </a>
     </article>
     <article class="hero-slide hero-menu" id="fiestas-menu" data-label="Menú Navideño" data-season="catalogo-ofertas-fiestas" aria-roledescription="diapositiva" hidden>
       <div class="hero-inner">
