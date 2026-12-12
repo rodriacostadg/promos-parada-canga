@@ -40,6 +40,13 @@
 <link rel="stylesheet" href="portada-fiestas.css?v=3">
 <script src="portada-fiestas.js?v=2" defer></script>
 <style>.fiestas-section-note{position:relative;z-index:1;margin:clamp(-46px,-4vw,-14px) 0 .65rem;text-align:center;color:#694631;font-size:clamp(1rem,2.1vw,1.25rem);font-weight:700;line-height:1.4} #rotiseria .christmas-menu{border-color:transparent}</style>
+<style>
+.footer-social-links{display:flex;align-items:center;gap:clamp(4px,2vw,12px);margin-top:6px}
+.footer-social-links a{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:8px;text-decoration:none}
+.footer-social-links img{display:block;width:32px;height:32px;object-fit:contain}
+.footer-social-links a:hover{background:rgba(255,255,255,.12)}
+.footer-social-links a:focus-visible{outline:2px solid #ffe600;outline-offset:2px}
+</style>
 </head>
 <body id="inicio">
 <header class="header">
@@ -613,7 +620,15 @@
   </section>
 </main>
 <footer class="footer">
-  <div class="footer-inner"><div><strong>PARADA CANGA</strong><p>Supermercados · Corrientes, Argentina</p><p>Fiestas 2026</p></div><div class="social"><span>Redes sociales</span><p>Enlaces oficiales próximamente.</p></div><a href="#inicio">Volver al inicio</a></div>
+  <div class="footer-inner"><div><strong>PARADA CANGA</strong><p>Supermercados · Corrientes, Argentina</p><p>Fiestas 2026</p></div><div class="social footer-social" id="seguinos">
+      <span id="seguinos-titulo">¡Seguinos!</span>
+      <div class="footer-social-links" role="group" aria-labelledby="seguinos-titulo">
+        <a aria-label="Instagram" href="https://www.instagram.com/paradacangasupermercados/" target="_blank" rel="noopener noreferrer"><img src="assets/footer/instagram.png" width="56" height="56" alt=""></a>
+        <a aria-label="Facebook" href="https://www.facebook.com/paradacangasupermercados" target="_blank" rel="noopener noreferrer"><img src="assets/footer/facebook.png" width="56" height="56" alt=""></a>
+        <a aria-label="WhatsApp" href="https://wa.me/5493794015443" target="_blank" rel="noopener noreferrer"><img src="assets/footer/whatsapp.png" width="57" height="57" alt=""></a>
+        <a aria-label="Correo electrónico" href="mailto:comunicacionparadacanga@gmail.com"><img src="assets/footer/mail.png" width="67" height="51" alt=""></a>
+      </div>
+    </div><a href="#inicio">Volver al inicio</a></div>
 </footer>
 <script src="app.js?v=bases-sorteo-20261212"></script>
 <script>
