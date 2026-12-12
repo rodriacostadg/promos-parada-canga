@@ -39,7 +39,7 @@
 </script>
 <link rel="stylesheet" href="portada-fiestas.css?v=3">
 <script src="portada-fiestas.js?v=2" defer></script>
-<style>.fiestas-section-note{position:relative;z-index:1;margin:clamp(-46px,-4vw,-14px) 0 .65rem;text-align:center;color:#694631;font-size:clamp(1rem,2.1vw,1.25rem);font-weight:700;line-height:1.4}</style>
+<style>.fiestas-section-note{position:relative;z-index:1;margin:clamp(-46px,-4vw,-14px) 0 .65rem;text-align:center;color:#694631;font-size:clamp(1rem,2.1vw,1.25rem);font-weight:700;line-height:1.4} #rotiseria .christmas-menu{border-color:transparent}</style>
 </head>
 <body id="inicio">
 <header class="header">
@@ -595,7 +595,7 @@
     </div>
     <div class="basket-consult"><p>Consultá disponibilidad en tu sucursal.</p><a class="button button-blue" href="#sucursales">Ver sucursales</a></div>
   </section>
-  <section class="panel" id="sorteo" aria-label="Súper Sorteo de Fin de Año">
+  <section class="panel" id="sorteo" tabindex="-1" aria-label="Súper Sorteo de Fin de Año">
     <a href="assets/sorteos/super-sorteo-fin-de-ano.jpg" aria-label="Ampliar afiche del Súper Sorteo de Fin de Año" style="display:block;max-width:43rem;margin:0 auto">
       <img src="assets/sorteos/super-sorteo-fin-de-ano.jpg" width="1448" height="2048" loading="lazy" decoding="async" alt="Súper Sorteo de Fin de Año de Parada Canga. Participás depositando tu ticket de compras en la urna. Válido en todas nuestras sucursales y puntos de venta. Anunciaremos la fecha en nuestras redes sociales." style="display:block;width:100%;height:auto;border-radius:.6rem">
     </a>
@@ -668,12 +668,19 @@
     if (focusTarget.tagName !== 'BUTTON') focusTarget.tabIndex = -1;
     focusTarget.focus({preventScroll: true});
   });
+  const raffle = document.getElementById('sorteo');
+  const scrollToRaffle = (focus = false) => requestAnimationFrame(() => {
+    if (!raffle || location.hash !== '#sorteo') return;
+    raffle.scrollIntoView({block: 'start', behavior: 'instant'});
+    if (focus) raffle.focus({preventScroll: true});
+  });
   const syncTab = () => {
     const detected = indexOf(location.hash);
     const index = detected < 0 ? null : detected;
     select(index);
     if (aliases.has(location.hash)) history.replaceState(history.state, '', hashOf(groups[index]));
     if (index !== null) scrollToFilter(index);
+    else if (location.hash === '#sorteo') scrollToRaffle();
   };
   const toggle = index => {
     select(index);
@@ -690,6 +697,13 @@
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const anchor = event.target.closest('a[href^="#"]');
     const hash = anchor?.getAttribute('href');
+    if (hash === '#sorteo' && raffle) {
+      event.preventDefault();
+      if (location.hash !== hash) history.pushState(history.state, '', hash);
+      select(null);
+      scrollToRaffle(true);
+      return;
+    }
     if (!hash || !offerHash(hash)) return;
     const detected = indexOf(hash);
     const index = detected < 0 ? null : detected;
@@ -700,6 +714,7 @@
     scrollToFilter(index);
   });
   window.addEventListener('hashchange', syncTab);
+  if (location.hash === '#sorteo') window.addEventListener('load', () => scrollToRaffle(), {once: true});
   syncTab();
 })();
 </script>
