@@ -51,6 +51,17 @@
 #canastas .basket-consult{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 #canastas .basket-consult .basket-branches-button{width:auto;margin:0;background:var(--ink,#9d110c);color:#fff}
 </style>
+<style>
+#sorteo.raffle-feature{background:radial-gradient(ellipse at 50% 29%,#9d110c,#660902 90%);border:1px solid #ffe600;color:#fff2db;text-align:center;padding:clamp(24px,4vw,46px) clamp(10px,2.8vw,30px) clamp(24px,4vw,36px)}
+#sorteo .raffle-feature-title{font-size:clamp(26px,8.6vw,70px);line-height:1.05;letter-spacing:-.025em;font-weight:800;color:#ffe600;margin:0;text-wrap:balance}
+#sorteo .raffle-feature-tagline{font-size:clamp(13px,3.5vw,24px);font-weight:700;line-height:1.25;margin:.7em 0 .95em;text-wrap:balance}
+#sorteo .raffle-feature-link{display:flex;flex-direction:column;align-items:center;width:min(100%,792px);gap:clamp(8px,1.2vw,14px);margin:0 auto;border-radius:12px}
+#sorteo .raffle-feature-logo,#sorteo .raffle-feature-prizes{display:block;height:auto;max-width:100%}
+#sorteo .raffle-feature-logo{width:90%}
+#sorteo .raffle-feature-prizes{width:100%}
+#sorteo .raffle-feature-cta{display:inline-block;background:#ffe600;color:#9d110c;margin-top:4px}
+#sorteo .raffle-feature-link:hover .raffle-feature-cta{filter:brightness(1.12)}
+</style>
 </head>
 <body id="inicio">
 <header class="header">
@@ -606,9 +617,13 @@
     </div>
     <div class="basket-consult"><p>Consultá disponibilidad en tu sucursal.</p><a class="button basket-branches-button" href="#sucursales">Ver sucursales</a></div>
   </section>
-  <section class="panel" id="sorteo" tabindex="-1" aria-label="Súper Sorteo de Fin de Año">
-    <a href="assets/sorteos/super-sorteo-fin-de-ano.jpg" aria-label="Ampliar afiche del Súper Sorteo de Fin de Año" style="display:block;max-width:43rem;margin:0 auto">
-      <img src="assets/sorteos/super-sorteo-fin-de-ano.jpg" width="1448" height="2048" loading="lazy" decoding="async" alt="Súper Sorteo de Fin de Año de Parada Canga. Participás depositando tu ticket de compras en la urna. Válido en todas nuestras sucursales y puntos de venta. Anunciaremos la fecha en nuestras redes sociales." style="display:block;width:100%;height:auto;border-radius:.6rem">
+  <section class="panel raffle-feature" id="sorteo" tabindex="-1" aria-label="Súper Sorteo de Fin de Año">
+    <h2 class="raffle-feature-title">¡VENÍ A PARTICIPAR!</h2>
+    <p class="raffle-feature-tagline">QUE EL PRÓXIMO “ME LO GANÉ” SEA EL TUYO</p>
+    <a class="raffle-feature-link" href="assets/sorteos/super-sorteo-fin-de-ano.jpg" aria-label="Cómo participar en el Súper Sorteo de Fin de Año">
+      <img class="raffle-feature-logo" src="assets/sorteos/titulo-sorteo.png" width="726" height="446" loading="lazy" decoding="async" alt="Súper Sorteo de Fin de Año de Parada Canga">
+      <img class="raffle-feature-prizes" src="assets/sorteos/premios-sorteo.png" width="814" height="513" loading="lazy" decoding="async" alt="Premios: smart TV, freidora de aire, horno eléctrico, heladeras, parlante, microondas, lavarropas, pileta familiar, bicicleta, reposera, monopatín eléctrico y aire acondicionado">
+      <span class="button raffle-feature-cta">Cómo participar</span>
     </a>
   <template class="poster-terms-template"><div class="raffle-terms"><h3>SÚPER SORTEO DE FIN DE AÑO</h3>
 <h4>¿Cómo participar?</h4><p>Hacé una compra en cualquiera de nuestras sucursales, sin monto mínimo. Escribí tu <strong>nombre y apellido, DNI y número de teléfono</strong> en el ticket y depositalo en la urna de la sucursal.</p>
