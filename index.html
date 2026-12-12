@@ -81,6 +81,10 @@
 #fiestas-sorteo .hero-raffle-link{display:grid;place-items:center;width:100%;min-height:clamp(460px,39vw,560px);padding:24px clamp(60px,7vw,112px) 68px;border:0;border-radius:0;background:transparent;white-space:normal}
 #fiestas-sorteo .hero-raffle-link:focus-visible{outline:2px solid #ffe600;outline-offset:-5px}
 #fiestas-sorteo .hero-raffle-link img{display:block;width:min(100%,640px);height:auto;max-height:395px;object-fit:contain}
+#fiestas-sorteo .hero-raffle-content{display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(8px,1.25vw,15px);text-align:center}
+#fiestas-sorteo .hero-raffle-context{display:grid;gap:5px;color:#fff6e7}
+#fiestas-sorteo .hero-raffle-context strong{font:800 clamp(17px,3.1vw,28px)/1.2 Barlow,sans-serif;text-wrap:balance}
+#fiestas-sorteo .hero-raffle-context span{font:400 clamp(14px,2.15vw,20px)/1.3 Barlow,sans-serif;text-wrap:balance}
 @media(max-width:850px){
  #fiestas-sorteo .hero-raffle-link{min-height:clamp(300px,93vw,410px);padding:20px clamp(46px,12.5vw,76px) 64px}
  #fiestas-sorteo .hero-raffle-link img{max-width:470px;max-height:275px}
@@ -141,7 +145,13 @@
     </article>
     <article class="hero-slide hero-sorteo" id="fiestas-sorteo" data-label="Súper Sorteo de Fin de Año" data-season="catalogo-ofertas-fiestas" aria-roledescription="diapositiva" hidden>
       <a class="hero-cta hero-raffle-link" href="#sorteo" data-hero-key="sorteo" aria-label="Ir a la tarjeta del Súper Sorteo de Fin de Año">
-        <img src="assets/sorteos/titulo-sorteo.png" width="726" height="446" alt="Súper Sorteo de Fin de Año" loading="lazy" decoding="async" draggable="false">
+        <span class="hero-raffle-content">
+          <img src="assets/sorteos/titulo-sorteo.png" width="726" height="446" alt="Súper Sorteo de Fin de Año" loading="lazy" decoding="async" draggable="false">
+          <span class="hero-raffle-context">
+            <strong>¡Que el próximo «Me lo gané» sea el tuyo!</strong>
+            <span>Conocé los premios y cómo participar.</span>
+          </span>
+        </span>
       </a>
     </article>
     <article class="hero-slide hero-menu" id="fiestas-menu" data-label="Menú Navideño" data-season="catalogo-ofertas-fiestas" aria-roledescription="diapositiva" hidden>
