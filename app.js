@@ -193,23 +193,25 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
  const button = controls.querySelector('.menu-more');
  const count = controls.querySelector('.menu-count');
  const mobile = matchMedia('(max-width:850px)');
- const batchSize = () => mobile.matches ? 10 : 9;
+ const batchSize = () => mobile.matches ? 6 : 9;
  let visible = batchSize();
  const render = () => {
    items.forEach((item, index) => {
      item.hidden = index >= visible;
      if (item.hidden) item.querySelector('details')?.removeAttribute('open');
    });
-   controls.hidden = items.length <= batchSize();
+   controls.hidden = mobile.matches ? visible >= items.length : items.length <= batchSize();
    list.classList.add('is-paged');
-   button.textContent = visible >= items.length ? 'Ver menos platos' : 'Ver más platos';
+   button.textContent = mobile.matches ? 'Ver más' : visible >= items.length ? 'Ver menos platos' : 'Ver más platos';
    button.setAttribute('aria-expanded', String(visible > batchSize()));
    count.textContent = 'Mostrando ' + Math.min(visible, items.length) + ' de ' + items.length + ' platos';
  };
- button.addEventListener('click', () => {
-   const collapsing = visible >= items.length;
+ button.addEventListener('click', event => {
+   const firstNew = items[visible];
+   const collapsing = !mobile.matches && visible >= items.length;
    visible = collapsing ? batchSize() : Math.min(visible + batchSize(), items.length);
    render();
+   if (mobile.matches && (event.detail === 0 || controls.hidden)) firstNew?.querySelector('.menu-dish-open')?.focus({preventScroll:true});
    if (collapsing) list.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  });
  mobile.addEventListener('change', () => { visible = batchSize(); render(); });

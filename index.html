@@ -65,6 +65,16 @@
 #sorteo .raffle-feature-cta{display:inline-block;background:#ffe600;color:#9d110c;margin-top:4px}
 #sorteo .raffle-feature-link:hover .raffle-feature-cta{filter:brightness(1.12)}
 </style>
+<style>
+#supermercado .product-card[hidden],#supermercado .offers-pagination[hidden]{display:none!important}
+#supermercado .offers-pagination{display:none}
+@media(max-width:850px){
+ #supermercado .offers-pagination:not([hidden]){display:flex;justify-content:center;margin:22px 0 0}
+ #supermercado .offers-more,#rotiseria .menu-more{min-width:160px;min-height:46px;padding:12px 28px;border:1px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;font:700 17px/1.2 Barlow,sans-serif;cursor:pointer}
+ #supermercado .offers-more:hover,#rotiseria .menu-more:hover{background:#790b06}
+ #supermercado .offers-more:focus-visible,#rotiseria .menu-more:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+}
+</style>
 </head>
 <body id="inicio">
 <header class="header">
@@ -186,7 +196,7 @@
     <div id="catalogo-ofertas-fiestas" data-offer-start="2026-12-10T00:00:00-03:00" data-offer-end="2027-01-07T00:00:00-03:00" hidden>
       <p class="fiestas-section-note">VALIDAS DESDE EL 12 DE DICIEMBRE HASTA EL 06 DE ENERO DE 2027 EN TODAS NUESTRAS SUCURSALES.</p>
 <div class="offer-nav" role="group" aria-label="Filtrar ofertas por rubro"><button type="button" aria-pressed="false" aria-controls="rubro-3">Carnicería</button><button type="button" aria-pressed="false" aria-controls="rubro-2">Panadería</button><button type="button" aria-pressed="false" aria-controls="rubro-0">Bebidas</button><button type="button" aria-pressed="false" aria-controls="rubro-1">Almacén y dulces</button><button type="button" aria-pressed="false" aria-controls="rubro-4">Fiambrería</button><button type="button" aria-pressed="false" aria-controls="rubro-5">Congelados</button></div><div class="offer-filter-tools"><p class="offer-filter-status" role="status">38 productos · Todos los rubros</p><button class="offer-filter-reset" type="button" hidden>Ver todas las ofertas</button></div>
-      <div class="offers-product-grid">
+      <div class="offers-product-grid" id="ofertas-productos">
         <div class="offer-group" id="rubro-3"><h3 class="offer-group-title">Carnicería</h3><div class="product-grid" aria-label="Ofertas de Carnicería"><article class="product-card">
     <div class="product-photo"><img alt="Cordero" src="assets/ofertas/f7cbf5f407e6cb3e.webp" decoding="async" loading="lazy"></div>
     <div class="product-info"><p class="offer-image-label">Imagen ilustrativa</p>
@@ -380,6 +390,7 @@
     <div class="product-price" aria-label="11900 pesos"><span class="currency">$</span><span class="amount">11.900</span></div><p class="product-unit">Por unidad</p>
   </article></div></div>
       </div>
+      <div class="offers-pagination" hidden><button type="button" class="offers-more" aria-controls="ofertas-productos">Ver más</button></div>
     </div>
     <div class="placeholder" id="ofertas-semanales-reserva"><span>Ofertas de Fiestas</span><p>Acá vas a encontrar los productos, precios y vigencias confirmados.</p></div>
   </section>
@@ -652,7 +663,7 @@
       </div>
     </div><a href="#inicio">Volver al inicio</a></div>
 </footer>
-<script src="app.js?v=bases-sorteo-20261212"></script>
+<script src="app.js?v=lotes-seis-movil"></script>
 <script>
 (() => {
   const windows = [...document.querySelectorAll('[data-offer-start][data-offer-end]')];
@@ -688,14 +699,38 @@
   const hashOf = group => '#' + group.id;
   const indexOf = hash => groups.findIndex(group => hashOf(group) === (aliases.get(hash) ?? hash));
   const offerHash = hash => hash === '#supermercado' || indexOf(hash) >= 0;
+  const moreWrap = list.querySelector(".offers-pagination");
+  const moreButton = moreWrap.querySelector(".offers-more");
+  const mobileOffers = matchMedia("(max-width:850px)");
+  const batch = 6;
+  const productGrid = list.querySelector(".offers-product-grid");
+  const allCards = [...productGrid.querySelectorAll(".product-card")];
+  const activeCards = () => allCards.filter(card => !card.closest(".offer-group").hidden);
+  let limit = batch;
   let selected = null;
+  const renderOffers = () => {
+    const eligible = activeCards();
+    const showing = mobileOffers.matches ? Math.min(limit, eligible.length) : eligible.length;
+    const concealed = new Set(eligible.slice(showing));
+    allCards.forEach(card => { card.hidden = concealed.has(card); });
+    moreWrap.hidden = showing >= eligible.length;
+    const amount = showing < eligible.length ? showing + " de " + eligible.length : eligible.length;
+    count.textContent = amount + (eligible.length === 1 ? " producto" : " productos") + " · " + (selected === null ? "Todos los rubros" : buttons[selected].textContent);
+  };
+  moreButton.addEventListener("click", event => {
+    const firstNew = activeCards()[limit];
+    limit += batch;
+    renderOffers();
+    if (event.detail === 0 || moreWrap.hidden) firstNew?.querySelector(".product-open")?.focus({preventScroll:true});
+  });
+  mobileOffers.addEventListener("change", () => { limit = batch; renderOffers(); });
   const select = index => {
+    if (selected !== index) limit = batch;
     selected = index;
     catalog.classList.toggle('has-active-offer-filter', index !== null);
     groups.forEach((group, i) => { group.hidden = index !== null && index !== i; });
     buttons.forEach((button, i) => { button.setAttribute('aria-pressed', String(i === index)); });
-    const visible = groups.filter(group => !group.hidden).reduce((sum, group) => sum + group.querySelectorAll('.product-card').length, 0);
-    count.textContent = visible + (visible === 1 ? ' producto' : ' productos') + ' · ' + (index === null ? 'Todos los rubros' : buttons[index].textContent);
+    renderOffers();
     reset.hidden = index === null;
   };
   const scrollToFilter = index => requestAnimationFrame(() => {
