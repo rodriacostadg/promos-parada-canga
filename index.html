@@ -53,9 +53,9 @@
 </style>
 <style>
 #sorteo.raffle-feature{--fiestas-pad-x:clamp(10px,2.8vw,30px);--fiestas-pad-y:clamp(24px,4vw,46px);background:linear-gradient(#790b06 54%,#660902 100%);border:1px solid #ffe600;color:#fff2db;text-align:center;padding:var(--fiestas-pad-y) var(--fiestas-pad-x) clamp(24px,4vw,36px)}
-#sorteo .raffle-heading{background:linear-gradient(to bottom,#ffdf00 0%,#ffd529 53%,#df790d 72%,#9d110c 89%,#790b06 100%);padding-bottom:clamp(40px,5.7vw,78px)}
-#sorteo .raffle-heading::before{mask-image:linear-gradient(to bottom,#000 18%,transparent 78%)}
-#sorteo .raffle-feature-tagline{font-size:clamp(13px,3.5vw,24px);font-weight:700;line-height:1.25;margin:.7em 0 .95em;text-wrap:balance}
+#sorteo .raffle-heading{--raffle-note-overlap:clamp(14px,4vw,46px);background:linear-gradient(to bottom,#ffdf00 0%,#ffd529 calc(100% - var(--raffle-note-overlap) - 24px),#df790d calc(100% - var(--raffle-note-overlap) - 12px),#790b06 calc(100% - var(--raffle-note-overlap)),#790b06 100%)}
+#sorteo .raffle-heading::before{mask-image:linear-gradient(to bottom,#000 18%,transparent calc(100% - var(--raffle-note-overlap)))}
+#sorteo .raffle-feature-tagline{color:#fff2db;text-wrap:balance}
 #sorteo .raffle-feature-link{display:flex;flex-direction:column;align-items:center;width:min(100%,792px);gap:clamp(8px,1.2vw,14px);margin:0 auto;border-radius:12px}
 #sorteo .raffle-feature-logo,#sorteo .raffle-feature-prizes{display:block;height:auto;max-width:100%}
 #sorteo .raffle-feature-logo{width:90%}
@@ -620,7 +620,7 @@
   </section>
   <section class="panel raffle-feature" id="sorteo" tabindex="-1" aria-label="Súper Sorteo de Fin de Año">
     <div class="fiestas-heading fiestas-amarillo raffle-heading"><h2>¡VENÍ A PARTICIPAR!</h2></div>
-    <p class="raffle-feature-tagline">QUE EL PRÓXIMO “ME LO GANÉ” SEA EL TUYO</p>
+    <p class="fiestas-section-note raffle-feature-tagline">QUE EL PRÓXIMO “ME LO GANÉ” SEA EL TUYO</p>
     <a class="raffle-feature-link" href="assets/sorteos/super-sorteo-fin-de-ano.jpg" aria-label="Cómo participar en el Súper Sorteo de Fin de Año">
       <img class="raffle-feature-logo" src="assets/sorteos/titulo-sorteo.png" width="726" height="446" loading="lazy" decoding="async" alt="Súper Sorteo de Fin de Año de Parada Canga">
       <img class="raffle-feature-prizes" src="assets/sorteos/premios-sorteo.png" width="814" height="513" loading="lazy" decoding="async" alt="Premios: smart TV, freidora de aire, horno eléctrico, heladeras, parlante, microondas, lavarropas, pileta familiar, bicicleta, reposera, monopatín eléctrico y aire acondicionado">
