@@ -66,7 +66,7 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
       const illustration = card.querySelector('.basket-illustration');
       if (illustration) visual.append(illustration.cloneNode(true));
     }
-    find('.detail-presentation').textContent = isDish ? 'Menú navideño · Rotisería Parada Canga' : (card.querySelector('.product-presentation')?.textContent || 'Canasta de 7 productos');
+    find('.detail-presentation').textContent = isDish ? 'Menú de Fin de Año · Rotisería Parada Canga' : (card.querySelector('.product-presentation')?.textContent || 'Canasta de 7 productos');
     const price = card.querySelector('.product-price:not([hidden])');
     find('.detail-price').replaceChildren(...(price ? [price.cloneNode(true)] : []));
     find('.detail-price').hidden = !price;
@@ -84,11 +84,11 @@ for (const image of document.querySelectorAll('.brand-image,.naranja-image')) { 
         description.append(heading, recipe.cloneNode(true));
       }
       const orders = document.createElement('p');
-      orders.textContent = 'Tomamos pedidos hasta el 22 de diciembre. Consultá precios y disponibilidad en tu sucursal.';
+      orders.textContent = 'La toma de pedidos finalizó. Para consultas, comunicate con tu sucursal.';
       const orderLink = document.createElement('a');
       orderLink.className = 'button button-gold dish-order-link';
       orderLink.href = '#pedido-rotiseria';
-      orderLink.textContent = 'Consultar y pedir por WhatsApp';
+      orderLink.textContent = 'Consultar por WhatsApp';
       orderLink.addEventListener('click', () => {
         dialog.close();
         document.querySelector('#pedido-rotiseria').open = true;
